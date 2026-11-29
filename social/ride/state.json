@@ -522,9 +522,9 @@
     },
     "2026-11-29/post/instagram": {
       "id": "6b063f59a8becebb7750826a",
-      "status": "scheduled",
+      "status": "sent",
       "dueAt": "2026-11-29T07:00:00.000Z",
-      "url": null,
+      "url": "https://www.instagram.com/reel/DgUPsiIBGDv/",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/e53650320c5e97f8ad1d42a61bd5653fd18b52fc/social/ride/experiment-media/2026-11-29/reel.mp4",
       "assets": [
         "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/e53650320c5e97f8ad1d42a61bd5653fd18b52fc/social/ride/experiment-media/2026-11-29/reel.mp4"
