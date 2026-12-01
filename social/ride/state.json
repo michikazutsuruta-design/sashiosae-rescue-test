@@ -565,9 +565,9 @@
     },
     "2026-12-01/post/instagram": {
       "id": "6b08e27c7c3f43554e4b21cc",
-      "status": "scheduled",
+      "status": "sent",
       "dueAt": "2026-12-01T07:00:00.000Z",
-      "url": null,
+      "url": "https://www.instagram.com/reel/DgZZbu3BeJa/",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/d320ffa83b1259e7ea4b6a1c3b5c9594c5953e78/social/ride/experiment-media/2026-12-01/reel.mp4",
       "assets": [
         "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/d320ffa83b1259e7ea4b6a1c3b5c9594c5953e78/social/ride/experiment-media/2026-12-01/reel.mp4"
