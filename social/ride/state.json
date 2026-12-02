@@ -604,7 +604,7 @@
     "2026-12-03/post/instagram": {
       "id": "6b0ef5ba72f2be030570f38d",
       "status": "scheduled",
-      "dueAt": "2026-12-03T13:00:00.000Z",
+      "dueAt": "2026-12-03T13:00:00+00:00",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/7a6be890a3964bb43b544d2d8f4efafbee4c3900/social/ride/2026-12-03-post/photo-first.jpg",
       "caption": "Comfort starts with your own priorities. Share what matters to you through the official website linked in our profile.\n\n住得舒服，每個人重視嘅條件都唔同。撳個人檔案入面嘅官方網站，同我哋講吓你嘅需要。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
       "visual_version": "photo-first-editorial-v3-history",
@@ -613,7 +613,7 @@
     "2026-12-04/reel/instagram": {
       "id": "6b0ef5ca26548dda8f30fc17",
       "status": "scheduled",
-      "dueAt": "2026-12-04T07:00:00.000Z",
+      "dueAt": "2026-12-04T07:00:00+00:00",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/2664ba777579ebbfc2725f089bd7b097bae0a7cb/social/ride/2026-12-04-reel/reel.mp4",
       "caption": "A window can frame a moment of calm. Consider the outlook you enjoy and explore our official website in the profile.\n\n窗外嘅風景，可以令你想停低一陣。你鍾意點樣嘅景觀？撳個人檔案睇官方網站。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
       "visual_version": "photo-first-editorial-v3-history",
@@ -622,7 +622,7 @@
     "2026-12-04/post/instagram": {
       "id": "6b0ef5d14a05364e3d588a43",
       "status": "scheduled",
-      "dueAt": "2026-12-04T13:00:00.000Z",
+      "dueAt": "2026-12-04T13:00:00+00:00",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/469ac68e807113ed8f5d3c0ea7134fd994e9f61f/social/ride/2026-12-04-post/photo-first.jpg",
       "caption": "Take a second look at the relationship between windows and living space. Our official website is linked in the profile.\n\n換個角度睇吓窗戶同客廳嘅關係，可能會留意到唔同細節。更多介紹請撳個人檔案嘅官方網站。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
       "visual_version": "photo-first-editorial-v3-history",
@@ -631,7 +631,7 @@
     "2026-12-05/post/instagram": {
       "id": "6b0ef5d9a274d7cb09107a73",
       "status": "scheduled",
-      "dueAt": "2026-12-05T13:00:00.000Z",
+      "dueAt": "2026-12-05T13:00:00+00:00",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/b5f4d2a8bfda7d3b141e4c738c892732285e314c/social/ride/2026-12-05-post/photo-first.jpg",
       "caption": "Start with the everyday moments you want a home to support. Explore the official website through our profile.\n\n搵屋企，不妨由你想過嘅日常開始諗。想了解更多，撳個人檔案入面嘅官方網站。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
       "visual_version": "photo-first-editorial-v3-history",
@@ -640,7 +640,7 @@
     "2026-12-06/post/instagram": {
       "id": "6b0ef5e372f2be03057109bb",
       "status": "scheduled",
-      "dueAt": "2026-12-06T13:00:00.000Z",
+      "dueAt": "2026-12-06T13:00:00+00:00",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/334300663f10975e2331a993fd35d68a5158f6b3/social/ride/2026-12-06-post/photo-first.jpg",
       "caption": "Picture your morning routine in a light-filled room. Explore our official website through the profile.\n\n朝早入屋嘅自然光，會點樣影響你嘅生活節奏？撳個人檔案睇官方網站。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
       "visual_version": "photo-first-editorial-v3-history",
@@ -680,7 +680,8 @@
     "A window can frame a moment of calm. Consider the outlook you enjoy and explore our official website in the profile.",
     "Take a second look at the relationship between windows and living space. Our official website is linked in the profile.",
     "Start with the everyday moments you want a home to support. Explore the official website through our profile.",
-    "Picture your morning routine in a light-filled room. Explore our official website through the profile."
+    "Picture your morning routine in a light-filled room. Explore our official website through the profile.",
+    "Look closer at materials, light and the connections between rooms. Explore more through the official website in our profile."
   ],
   "token_refreshed_at": "2026-11-27T07:52:22.049382+00:00",
   "token_expires_at": "2027-01-26T07:52:22.049382+00:00",
