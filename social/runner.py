@@ -40,6 +40,12 @@ def persist(state):
     elif changed.returncode != 0:
         raise RuntimeError('Cannot inspect journal changes')
 
+class RequestStatusError(RuntimeError):
+    def __init__(self, status, retry_after):
+        super().__init__(f'HTTP {status}; Retry-After={retry_after}')
+        self.status = status
+
+
 def request_json(url, payload, token):
     req = Request(url, json.dumps(payload).encode(), {'Authorization': 'Bearer '+token,
                   'Content-Type': 'application/json'}, method='POST')
@@ -48,7 +54,7 @@ def request_json(url, payload, token):
             return json.load(response)
     except HTTPError as error:
         # Do not log bodies/tokens, and do not retry 429 or uncertain mutations.
-        raise RuntimeError(f'HTTP {error.code}; Retry-After={error.headers.get("Retry-After", "unknown")}') from None
+        raise RequestStatusError(error.code, error.headers.get('Retry-After', 'unknown')) from None
 
 def graphql(query, variables):
     body = request_json('https://api.buffer.com', {'query': query, 'variables': variables}, os.environ['BUFFER_API_KEY'])
@@ -181,7 +187,7 @@ def _generate_once(config, day, kind, history):
     instruction = ('日本語の不動産相談窓口の短い投稿を作成。対象テーマの相談準備・情報整理だけを扱う。'
         '法律・制度・期限・費用・結果・金融判断を説明しない。恐怖訴求、架空事例、個人名、数値、URL、ハッシュタグは禁止。'
         '相談の効果や停止を約束しない。個人番号や口座情報、画像などの送信を求めない。'
-        '本文は三十〜百七十文字、見出しは十八文字以下で、相談者に語りかける短く自然な言葉にする。事務作業名の羅列は禁止。例：家のこと、一人で抱えない。届いた通知、まずは整理。、スライド四枚は各四十二文字以下。'
+        '本文は三十〜百七十文字、見出しは十八文字以下で、相談者に語りかける短く自然な言葉にする。冒頭は検索する本人の言葉で、封筒を開けた瞬間や次回の引落しが難しいと分かった瞬間など、一つの場面を問いにする。例：裁判所から封筒が届いたら？、次の引落しに足りない？。本文とスライドはその場面で確認する具体的な手がかりを変える。スライド四枚は各四十二文字以下。'
         'JSONのみ返す: {"title":"短い見出し","body":"本文","slides":["一枚目","二枚目","三枚目","四枚目"]}。'
         '最後のスライドはプロフィールの公式サイトへの案内。フッターやCTAはプログラムが付ける。/no_think')
     url = f'https://api.cloudflare.com/client/v4/accounts/{os.environ["CLOUDFLARE_ACCOUNT_ID"]}/ai/run/{config["model"]}'
@@ -206,27 +212,33 @@ def _generate_once(config, day, kind, history):
 
 # Prewritten preparation-only copy goes through exactly the same checks as AI copy.
 SAFE_DRAFTS = (
-    ('相談前の気持ちをメモ', '住まいのことで気になっていることを、今の言葉で書き留めてみましょう。うまく説明できない気持ちも、そのまま相談の入口になります。'),
-    ('空き家の今を振り返る', '空き家について相談する前に、普段どのように使われているかを思い出してみましょう。気がかりな場所や、これから話したいことを手元のメモに残せます。'),
-    ('聞きたいことを手元に', '相談の途中で聞きたかったことを忘れないように、質問を手元に置いておくと安心です。答えが分からない項目は、無理に埋めずに残しておきましょう。'),
-    ('家族と話した内容は', '住まいについて家族と話した内容を振り返ってみませんか。それぞれが気にしていることや、まだ話し合えていないことを分けてメモすると、相談で伝える内容を考えやすくなります。'),
-    ('書類の置き場所から', '届いた書類がどこにあるか、落ち着いて確かめてみましょう。見つかった書類と探している書類を手元で分けておくと、相談前の確認を進めやすくなります。'),
-    ('相談で伝えたい希望', 'これからの暮らしで大切にしたいことを考えてみませんか。住まいの悩みと合わせて、ご自身の希望も手元に書き留めておくと、相談で話したいことが見えてきます。'),
-    ('分からないままでも', '何が分からないのかを言葉にするのが難しいときもあります。今ひっかかっている言葉や、気持ちを短くメモするところから、相談の準備を始めてみましょう。'),
-    ('話したい順番を考える', '相談で最初に話したいことは何でしょうか。気になっていることを書き出した後、先に聞いておきたい内容に目印を付けると、ご自身の考えを振り返れます。'),
+    ('裁判所から封筒が届いたら？', '封筒を開けたら、書類の表題と差出人を確認。全ページを手元にそろえ、記載された連絡先や回答日の欄に目印を付けておくと、問い合わせの際に見返せます。', '書類の表題と差出人を見る', '回答日と連絡先の欄を探す'),
+    ('次の引落しに足りない？', '住宅ローンの次の引落しが難しそうなら、返済予定表と毎月の収入・固定費を手元に。借入先へ相談する際、いつから支払いが難しくなりそうかを伝えやすくなります。', '返済予定表を手元に置く', '収入と固定費を書き出す'),
+    ('銀行と裁判所の封筒がある？', '書類が重なっていると、どこから何が届いたか混ざりやすくなります。差出人ごとに書類を分け、手元で到着順に並べると、経緯を話しやすくなります。', '差出人ごとに分ける', '届いた順に書類を並べる'),
+    ('着信の相手が分からない？', '住宅ローンに関する留守電が入ったら、名乗った部署と着信日時を手元に控えましょう。折り返し先は、契約書や借入先の公式サイトでも確認できます。', '留守電の部署名と日時を控える', '借入先の公式連絡先と照合する'),
+    ('家族にまだ言えていない？', '話し始めるのが難しいときは、届いた書類の表題と、今いちばん一緒に確認したいことを紙に書いておくと、どこから話すか決めやすくなります。', '書類の表題を控える', '一緒に確認したいことを決める'),
+    ('返済の相談で何を話す？', '電話で説明に迷いそうなら、支払いが難しくなったきっかけと、今後見込める収入の変化を別々にメモ。思い出せる範囲から準備できます。', '支払いが難しくなったきっかけを書く', 'これからの収入の見通しを添える'),
+    ('空き家の書類、どこにある？', '実家の空き家を相談するなら、手元にある固定資産税の通知や建物の資料から探してみましょう。見つかった資料の名前だけでも、最初に伝える内容を整理できます。', '固定資産税の通知を探す', '建物の資料をまとめる'),
+    ('聞いた内容を忘れそう？', '相談の電話を切る前に、次に自分がすることを相手に確認しておきましょう。手元に担当部署と案内された持ち物を書いておくと、次の連絡で見返せます。', '次に自分がすることを聞き直す', '担当部署と持ち物を控える'),
 )
 
 def generate(config, day, kind, history):
     for _ in range(2):
         try:
             return _generate_once(config, day, kind, history)
+        except RequestStatusError as error:
+            if error.status not in (404, 410):
+                raise
+            print('Generation endpoint unavailable; using reviewed copy.')
+            history = history[-(len(SAFE_DRAFTS) - 1):]
+            break
         except (ValueError, TypeError, KeyError):
             print('Draft did not pass checks; trying another safe draft.')
     start = (day.toordinal() + (3 if kind == 'reel' else 0)) % len(SAFE_DRAFTS)
     for offset in range(len(SAFE_DRAFTS)):
-        title, body = SAFE_DRAFTS[(start + offset) % len(SAFE_DRAFTS)]
+        title, body, first_step, second_step = SAFE_DRAFTS[(start + offset) % len(SAFE_DRAFTS)]
         draft = {'title': title, 'body': body,
-                 'slides': [title, '分かるところからメモ', '聞きたいことを整理', 'プロフィールの公式サイトへ']}
+                 'slides': [title, first_step, second_step, 'プロフィールの公式サイトへ']}
         try:
             checked = validate(draft, history)
         except ValueError:
@@ -238,9 +250,9 @@ def generate(config, day, kind, history):
 def wrapped(text, limit):
     return '\n'.join(text[i:i+limit] for i in range(0,len(text),limit))
 
-VISUAL_VERSION = 'mixed-editorial-v6'
+VISUAL_VERSION = 'scene-first-v7'
 
-def render_card(content, target, index):
+def render_card(content, target, index, *, panel='feed'):
     from PIL import Image, ImageDraw, ImageFont
 
     font_path = Path('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
@@ -257,9 +269,18 @@ def render_card(content, target, index):
     image = Image.new('RGB', (1080, 1350), background)
     draw = ImageDraw.Draw(image)
     draw.text((96, 92), label, fill=accent, font=label_font)
-    draw.multiline_text((96, 220), wrapped(content['title'], 10), fill=ink, font=title_font, spacing=22)
-    draw.line((96, 526, 984, 526), fill=accent, width=4)
+    heading = wrapped(content['title'], 10)
     if index == 0:
+        draw.rounded_rectangle((56, 165, 1024, 505), radius=32, fill='#FFFFFF')
+    elif index == 1:
+        draw.rectangle((0, 0, 24, 1350), fill=accent)
+    else:
+        draw.rectangle((56, 165, 1024, 505), outline=accent, width=4)
+    draw.multiline_text((96, 220), heading, fill=ink, font=title_font, spacing=22)
+    draw.line((96, 526, 984, 526), fill=accent, width=4)
+    if panel == 'hook':
+        draw.multiline_text((96, 607), wrapped(content['slides'][1], 20), fill=ink, font=body_font, spacing=16)
+    elif index == 0 and panel == 'feed':
         draw.multiline_text((96, 607), wrapped(content['body'], 20), fill=ink, font=body_font, spacing=16)
     else:
         for row, slide in enumerate(content['slides'][1:3]):
@@ -274,7 +295,7 @@ def render_card(content, target, index):
     image.save(target)
 
 def render(content, folder, kind, day=None):
-    """Alternate photographic covers with topic-specific cards in the feed."""
+    """Show the day's hook on feed cards and lead reels with the hook."""
     import shutil
     sources=[ROOT/'social/assets'/name for name in (
         'rescue-notice-v5.png','rescue-family-v5.png','rescue-home-v5.png')]
@@ -290,13 +311,14 @@ def render(content, folder, kind, day=None):
         if day is None:
             shutil.copyfile(sources[selected], target)
         else:
-            slot = day.toordinal() % 6
-            if slot % 2:
-                render_card(content, target, slot // 2)
-            else:
-                shutil.copyfile(sources[slot // 2], target)
+            render_card(content, target, day.toordinal() % 3)
         return target
-    ordered=[sources[selected]]+[p for n,p in enumerate(sources) if n!=selected]
+    cover = folder / 'hook.png'
+    steps = folder / 'steps.png'
+    style = day.toordinal() % 3 if day else selected
+    render_card(content, cover, style, panel='hook')
+    render_card(content, steps, (style + 1) % 3, panel='steps')
+    ordered = [cover, sources[selected], steps]
     command=['ffmpeg','-hide_banner','-loglevel','error','-y']
     for p in ordered:command+=['-loop','1','-t','5','-i',str(p)]
     command+=['-f','lavfi','-i','anullsrc=channel_layout=stereo:sample_rate=48000']
@@ -378,7 +400,7 @@ def run(monitor_only=False):
             folder=ROOT/'social/media'/f'{day}-{kind}'
             media=render(content,folder,kind,day)
             media_url=checkpoint_media(state,config,media)
-            payload={'text':content['body']+'\n\n'+FOOTER,'channelId':config[service],
+            payload={'text':content['title']+'\n\n'+content['body']+'\n\n'+FOOTER,'channelId':config[service],
                 'assets':[{('video' if kind=='reel' else 'image'):{'url':media_url}}],
                 'schedulingType':'automatic','mode':'customScheduled','dueAt':timestamp.isoformat(),
                 'needsApproval':False,'aiAssisted':True}
@@ -419,6 +441,3 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.diagnose: diagnose()
     else: run(args.monitor_only)
-
-
-

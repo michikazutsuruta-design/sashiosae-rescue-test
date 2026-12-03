@@ -58,10 +58,18 @@ class SocialCloudTests(unittest.TestCase):
         self.assertEqual(r.validate(item, []), item)
 
     def test_fallback_skips_recent_duplicate_and_exhausts_safely(self):
-        history = [body for _, body in r.SAFE_DRAFTS]
+        history = [body for _, body, *_ in r.SAFE_DRAFTS]
         with patch.object(r, '_generate_once', side_effect=ValueError('bad')):
             with self.assertRaises(ValueError):
                 r.generate({}, dt.date(2026,11,11), 'post', history)
+
+    def test_retired_generation_endpoint_uses_reviewed_copy(self):
+        error = r.RequestStatusError(410, 'unknown')
+        with patch.object(r, '_generate_once', side_effect=error) as generate:
+            item = r.generate({}, dt.date(2026, 12, 3), 'post', [])
+        self.assertEqual(generate.call_count, 1)
+        self.assertEqual(r.validate(item, []), item)
+        self.assertNotEqual(item['slides'][1], item['slides'][2])
 
     def test_network_failure_is_not_retried(self):
         with patch.object(r, '_generate_once', side_effect=RuntimeError('HTTP 429')) as generate:
