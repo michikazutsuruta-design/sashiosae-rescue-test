@@ -343,6 +343,16 @@
       "id": "17917427664492020",
       "sent_at": "2026-11-28T05:51:19.993523+00:00",
       "url": "https://www.instagram.com/p/DgRi6IYjFZh/"
+    },
+    "2026-12-03/threads": {
+      "status": "observed_external",
+      "ids": [
+        "18497584870129562"
+      ],
+      "urls": [
+        "https://www.threads.com/@littlecompassjapan/post/Dgee3E9keoU"
+      ],
+      "checked_at": "2026-12-03T07:42:28.604279+00:00"
     }
   },
   "checked_at": "2026-12-03T07:42:28.604279+00:00",
