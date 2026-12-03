@@ -14,9 +14,9 @@ STATE = BASE/'state.json'
 IG = '6ae6e299e29c69a1712300e4'
 START = dt.date(2026,11,4)  # Existing Publer reservations own Nov 1-3.
 SITE = 'https://tinyurl.com/RIDEESTATE'
-TOPICS = ['floor plan and furniture placement','noise with windows open or closed','entry sightlines and privacy',
+TOPICS = ['space and daylight','Tokyo skyline views','the entrance experience',
           'room flow and comfort','details of everyday living','finding a home in Tokyo',
-          'daylight across rooms','the walk from the station','where daily items would go']
+          'light and open living space','neighbourhood views','a place to feel at home']
 
 def persist(state):
     BASE.mkdir(parents=True,exist_ok=True)
@@ -145,7 +145,7 @@ def generate_draft(day,kind,history):
     fields={'title_en':28,'title_yue':16,'body_en':140,'body_yue':90}
     props={k:{'type':'string','minLength':3,'maxLength':n} for k,n in fields.items()}
     props.update({k:{'type':'array','minItems':4,'maxItems':4,'items':{'type':'string','minLength':2,'maxLength':60}} for k in ('slides_en','slides_yue')})
-    instruction=('Write photo-led RE/MAX RIDE Tokyo residence editorial copy. Headlines must be short and visually engaging: two to five English words and a short Cantonese phrase. Start with a concrete Tokyo home-viewing question or a specific detail a buyer can check in person. Rotate layout, storage, noise, window outlook, entry privacy and the walk home. Avoid abstract openings such as Discover, Experience, or Explore, and avoid attributing features to the pictured unit without proof. Open the English body with the practical question or observation and offer one quick check. Make the first slide the visual payoff, followed by different details for this exact topic. English AND natural Hong Kong Cantonese written with Traditional characters, not Mandarin. '
+    instruction=('Write photo-led RE/MAX RIDE Tokyo residence editorial copy. Headlines must be short and visually engaging: two to five English words and a short Cantonese phrase. Keep headlines about space, daylight, skyline views, entrance or everyday living; do not use administrative checklist titles. English AND natural Hong Kong Cantonese written with Traditional characters, not Mandarin. '
         'Only general organization, everyday home preferences and viewing questions. No laws, tax, finance, investment advice, numerical claims, listings, prices, availability, achievements or guarantees. '
         'No personal names, URLs, hashtags or digits. English body max140 characters and Cantonese body max90 characters. '
         'The body_yue must use spoken Cantonese words such as 嘅, 睇, 撳; avoid Mandarin expressions 的, 看房, 請瀏覽. '
@@ -168,14 +168,18 @@ def generate_draft(day,kind,history):
 
 
 EDITORIAL_BACKUP = [
-    ("Will Your Sofa Fit?", "梳化點擺先順路？", "On a Tokyo viewing, picture your sofa in place and trace the walk from the door to the window.", "喺東京睇樓時，先諗梳化擺邊，再睇由門口行到窗邊會唔會畀佢擋住。", "Trace the route", "試行去窗邊"),
-    ("Open The Window", "開窗聽吓", "During a Tokyo apartment viewing, listen with the window open and then closed. Would you work or sleep comfortably there?", "喺東京睇樓，開窗同閂窗各聽一陣。諗吓喺呢度做嘢或者瞓覺會唔會受影響。", "Compare the sound", "比較開窗閂窗嘅聲"),
-    ("Look Past The Entry", "入門望到幾多？", "Stand at the front door during a viewing. What can a visitor see before they step inside?", "睇樓嗰陣企喺大門口，諗吓訪客未入屋已經望到邊度。", "Check the sightline", "企喺門口睇吓"),
-    ("Try The Walk Home", "試行返屋企嗰段路", "Walk from the station to the building before a Tokyo viewing. See how the route feels at your usual commute time.", "喺東京睇樓前，不妨由車站行去大廈，睇吓平時返工放工嗰段時間行起上嚟點。", "Walk your usual route", "照平時時間試行"),
-    ("Where Do Bags Go?", "返到屋企袋擺邊？", "Look for somewhere to put your bag and keys as soon as you walk in. A small detail can change how the entry works for you.", "入門嗰刻睇吓手袋同鎖匙可以擺邊。日常用得順唔順，呢啲細節好實際。", "Picture your daily routine", "諗吓平時點用"),
-    ("Check Both Sides", "睇埋房入面嗰邊", "Look at the room from the window and again from the door. Notice where you would put the seat you use most.", "由窗邊同門口各睇一次間房，再諗你平時坐得最多嗰張櫈擺邊。", "View it from the doorway", "企喺門口再睇吓"),
-    ("Where Does Light Land?", "光照到屋邊度？", "Follow the daylight across the floor on a viewing. Check whether it reaches the place where you want to work or eat.", "睇樓時留意日光照到邊，睇吓會唔會照到你想做嘢或者食飯嘅位置。", "Check your chosen spot", "睇吓想用嗰個位"),
-    ("Follow The Dinner Route", "由廚房行到餐枱", "Try the path from kitchen to dining space. Can someone walk past while you carry a plate?", "試行由廚房去餐枱嗰段路。你拎住碟嘢嗰陣，其他人仲行唔行得過？", "Walk kitchen to table", "由廚房行去餐枱"),
+ ('A brighter morning','朝早嘅自然光','Picture your morning routine in a light-filled room. Explore our official website through the profile.','朝早入屋嘅自然光，會點樣影響你嘅生活節奏？撳個人檔案睇官方網站。'),
+ ('Space for your day','日常需要嘅空間','Think about the space your daily routines need, from reading to sharing a meal. Find our official website in the profile.','睇空間之前，諗吓平日閱讀同食飯需要啲咩。想了解更多，撳個人檔案入面嘅官方網站。'),
+ ('A view to pause for','停低睇吓風景','A window can frame a moment of calm. Consider the outlook you enjoy and explore our official website in the profile.','窗外嘅風景，可以令你想停低一陣。你鍾意點樣嘅景觀？撳個人檔案睇官方網站。'),
+ ('Arrive at your own pace','返到屋企嘅一刻','Imagine the feeling of coming home. Which entrance details matter to you? Visit the official website linked in our profile.','返到屋企嗰一刻，你最重視入口嘅邊啲細節？撳個人檔案入面嘅官方網站了解更多。'),
+ ('Room to gather','一齊相聚嘅空間','From quiet evenings to time with friends, consider how a living room fits your plans. Official website in our profile.','由自己靜靜休息，到同朋友相聚，客廳要點樣配合你嘅生活？撳個人檔案睇官方網站。'),
+ ('The everyday details','留意生活細節','Look closer at materials, light and the connections between rooms. Explore more through the official website in our profile.','物料、光線，同房間之間嘅連接，都值得慢慢睇。想了解更多，撳個人檔案入面嘅官方網站。'),
+ ('Find your daily rhythm','搵到生活節奏','Picture an ordinary day at home, from your first coffee to winding down. Talk to us through the website in our profile.','由第一杯咖啡，到夜晚放鬆，你想喺屋企過點樣嘅一日？撳個人檔案入面嘅官方網站同我哋傾吓。'),
+ ('A place for quiet','留啲空間畀自己','Consider where you would read, rest or simply enjoy the light. Discover our official website through the profile link.','你會揀邊個角落睇書、休息，或者靜靜享受光線？想了解更多，撳個人檔案嘅官方網站。'),
+ ('See how rooms connect','睇吓空間點樣連接','Notice how rooms connect and imagine moving through your day. Visit our official website via the profile link.','睇吓房間之間點樣連接，再諗平日行出行入順唔順。撳個人檔案入面嘅官方網站了解更多。'),
+ ('Make room for comfort','住得自在啲','Comfort starts with your own priorities. Share what matters to you through the official website linked in our profile.','住得舒服，每個人重視嘅條件都唔同。撳個人檔案入面嘅官方網站，同我哋講吓你嘅需要。'),
+ ('A different perspective','換個角度睇空間','Take a second look at the relationship between windows and living space. Our official website is linked in the profile.','換個角度睇吓窗戶同客廳嘅關係，可能會留意到唔同細節。更多介紹請撳個人檔案嘅官方網站。'),
+ ('Your next chapter','你嘅下一段生活','Start with the everyday moments you want a home to support. Explore the official website through our profile.','搵屋企，不妨由你想過嘅日常開始諗。想了解更多，撳個人檔案入面嘅官方網站。'),
 ]
 
 def generate(day,kind,history):
@@ -186,10 +190,10 @@ def generate(day,kind,history):
             print('Draft did not pass checks; trying another safe draft.')
     start=(day.toordinal()+(4 if kind=='reel' else 0))%len(EDITORIAL_BACKUP)
     for offset in range(len(EDITORIAL_BACKUP)):
-        en,zh,body,yue,step_en,step_yue=EDITORIAL_BACKUP[(start+offset)%len(EDITORIAL_BACKUP)]
+        en,zh,body,yue=EDITORIAL_BACKUP[(start+offset)%len(EDITORIAL_BACKUP)]
         c={'title_en':en,'title_yue':zh,'body_en':body,'body_yue':yue,
-           'slides_en':[en,step_en,'Try it at your next viewing','Official website in profile'],
-           'slides_yue':[zh,step_yue,'下次睇樓試吓','撳個人檔案睇網站']}
+           'slides_en':['Natural light','Everyday space','Look closer','Official website in profile'],
+           'slides_yue':['自然光入屋','日常生活空間','細節值得睇吓','撳個人檔案睇網站']}
         try: validate(c,history[-7:])
         except ValueError: continue
         print('Using checked editorial backup for daily continuity.')
@@ -370,3 +374,7 @@ if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(); p.add_argument('mode',choices=['diagnose','build','threads','monitor','photos','catchup']); mode=p.parse_args().mode
     catch_up_today() if mode=='catchup' else run(mode)
+
+
+
+
