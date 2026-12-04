@@ -318,8 +318,10 @@
       "url": "https://www.threads.com/@sashiosae_rescue/post/Df7CbMLIaXH"
     },
     "2026-12-05/post/instagram": {
-      "status": "attempting",
-      "dueAt": "2026-12-05T12:00:00+00:00"
+      "status": "scheduled",
+      "id": "6b12132b87adb08dd0afa25a",
+      "dueAt": "2026-12-05T12:00:00.000Z",
+      "url": null
     }
   },
   "history": [
