@@ -324,8 +324,10 @@
       "url": null
     },
     "2026-12-05/post/threads": {
-      "status": "attempting",
-      "dueAt": "2026-12-05T12:00:00+00:00"
+      "status": "scheduled",
+      "id": "6b12132e2171fcbd6bf895ed",
+      "dueAt": "2026-12-05T12:00:00.000Z",
+      "url": null
     }
   },
   "history": [
