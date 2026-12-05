@@ -318,16 +318,16 @@
       "url": "https://www.threads.com/@sashiosae_rescue/post/Df7CbMLIaXH"
     },
     "2026-12-05/post/instagram": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b12132b87adb08dd0afa25a",
       "dueAt": "2026-12-05T12:00:00.000Z",
-      "url": null
+      "url": "https://www.instagram.com/p/DgkPAAoEcWo/"
     },
     "2026-12-05/post/threads": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b12132e2171fcbd6bf895ed",
       "dueAt": "2026-12-05T12:00:00.000Z",
-      "url": null
+      "url": "https://www.threads.com/@sashiosae_rescue/post/DgkO4JloJXi"
     },
     "2026-12-06/post/instagram": {
       "status": "scheduled",
@@ -387,5 +387,5 @@
     "封筒を開けたら、書類の表題と差出人を確認。全ページを手元にそろえ、記載された連絡先や回答日の欄に目印を付けておくと、問い合わせの際に見返せます。",
     "電話で説明に迷いそうなら、支払いが難しくなったきっかけと、今後見込める収入の変化を別々にメモ。思い出せる範囲から準備できます。"
   ],
-  "last_check": "2026-12-05T07:56:43.034966+00:00"
+  "last_check": "2026-12-05T15:54:54.173400+00:00"
 }
