@@ -330,16 +330,16 @@
       "url": "https://www.threads.com/@sashiosae_rescue/post/DgkO4JloJXi"
     },
     "2026-12-06/post/instagram": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b12133387adb08dd0afa46c",
       "dueAt": "2026-12-06T12:00:00+00:00",
-      "url": null
+      "url": "https://www.instagram.com/p/DgmzxP_IKvY/"
     },
     "2026-12-06/post/threads": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b12133687adb08dd0afa522",
       "dueAt": "2026-12-06T12:00:00+00:00",
-      "url": null
+      "url": "https://www.threads.com/@sashiosae_rescue/post/Dgmz-fZFViq"
     },
     "2026-12-07/reel/instagram": {
       "status": "scheduled",
@@ -407,5 +407,5 @@
     "実家の空き家を相談するなら、手元にある固定資産税の通知や建物の資料から探してみましょう。見つかった資料の名前だけでも、最初に伝える内容を整理できます。",
     "書類が重なっていると、どこから何が届いたか混ざりやすくなります。差出人ごとに書類を分け、手元で到着順に並べると、経緯を話しやすくなります。"
   ],
-  "last_check": "2026-12-06T07:43:40.122268+00:00"
+  "last_check": "2026-12-06T15:56:17.210374+00:00"
 }
