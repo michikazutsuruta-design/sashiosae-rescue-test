@@ -207,5 +207,38 @@
     "commercial_use": true,
     "modification_allowed": true,
     "attribution_required": false
+  },
+  {
+    "file": "lcj-dec07-kyoto-snow.jpg",
+    "tag": "winter",
+    "source": "https://unsplash.com/photos/snowy-street-with-pagoda-in-kyoto-KyDRCMZlsUo",
+    "author": "Julien",
+    "license": "https://unsplash.com/license",
+    "checked_at": "2026-12-07",
+    "commercial_use": true,
+    "modification_allowed": true,
+    "attribution_required": false
+  },
+  {
+    "file": "lcj-dec07-osaka-canal.jpg",
+    "tag": "street",
+    "source": "https://unsplash.com/photos/dotonbori-canal-and-ferris-wheel-osaka-qA7151bZcuE",
+    "author": "Jakub Tomasik",
+    "license": "https://unsplash.com/license",
+    "checked_at": "2026-12-07",
+    "commercial_use": true,
+    "modification_allowed": true,
+    "attribution_required": false
+  },
+  {
+    "file": "lcj-dec07-nara-stream.jpg",
+    "tag": "garden",
+    "source": "https://unsplash.com/photos/a-deer-walking-across-a-river-next-to-a-forest-vXLLetjschU",
+    "author": "Stephen H",
+    "license": "https://unsplash.com/license",
+    "checked_at": "2026-12-07",
+    "commercial_use": true,
+    "modification_allowed": true,
+    "attribution_required": false
   }
 ]
