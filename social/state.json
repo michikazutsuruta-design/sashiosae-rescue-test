@@ -402,8 +402,10 @@
       "url": null
     },
     "2026-12-11/reel/instagram": {
-      "status": "attempting",
-      "dueAt": "2026-12-11T06:00:00+00:00"
+      "status": "scheduled",
+      "id": "6b17e31a8d4c04cb21ee6de1",
+      "dueAt": "2026-12-11T06:00:00.000Z",
+      "url": null
     }
   },
   "history": [
