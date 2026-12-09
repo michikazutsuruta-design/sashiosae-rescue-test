@@ -240,5 +240,27 @@
     "commercial_use": true,
     "modification_allowed": true,
     "attribution_required": false
+  },
+  {
+    "file": "lcj-dec09-miyajima.jpg",
+    "tag": "temple",
+    "source": "https://unsplash.com/photos/itsukushima-shrine-torii-gate-in-japan-IIMHFhGZ7-A",
+    "author": "theLine",
+    "license": "https://unsplash.com/license",
+    "checked_at": "2026-12-09",
+    "commercial_use": true,
+    "modification_allowed": true,
+    "attribution_required": false
+  },
+  {
+    "file": "lcj-dec09-fuji.jpg",
+    "tag": "rural",
+    "source": "https://unsplash.com/photos/a-view-of-a-mountain-and-a-body-of-water-lbWhTMdxfDs",
+    "author": "Kiko K",
+    "license": "https://unsplash.com/license",
+    "checked_at": "2026-12-09",
+    "commercial_use": true,
+    "modification_allowed": true,
+    "attribution_required": false
   }
 ]
