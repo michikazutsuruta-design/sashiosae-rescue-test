@@ -262,5 +262,16 @@
     "commercial_use": true,
     "modification_allowed": true,
     "attribution_required": false
+  },
+  {
+    "file": "lcj-dec10-yasaka.jpg",
+    "tag": "temple",
+    "source": "https://unsplash.com/photos/traditional-japanese-temple-illuminated-at-night-d-jCXOcF7YQ",
+    "author": "Leongsan",
+    "license": "https://unsplash.com/license",
+    "checked_at": "2026-12-10",
+    "commercial_use": true,
+    "modification_allowed": true,
+    "attribution_required": false
   }
 ]
