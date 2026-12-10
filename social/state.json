@@ -378,28 +378,28 @@
       "url": "https://www.instagram.com/reel/Dgt42zjtSiC/"
     },
     "2026-12-09/post/instagram": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b166d9beff59bfe049b527f",
       "dueAt": "2026-12-09T12:00:00+00:00",
-      "url": null
+      "url": "https://www.instagram.com/p/DguiSbTIUtC/"
     },
     "2026-12-09/post/threads": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b166d9f67d1011b3b3aa9d9",
       "dueAt": "2026-12-09T12:00:00+00:00",
-      "url": null
+      "url": "https://www.threads.com/@sashiosae_rescue/post/DguiVgYFte6"
     },
     "2026-12-10/post/instagram": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b166da4a9d84919cb386f17",
       "dueAt": "2026-12-10T12:00:00+00:00",
-      "url": null
+      "url": "https://www.instagram.com/p/DgxHKqKlpFU/"
     },
     "2026-12-10/post/threads": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b166da867d1011b3b3aae37",
       "dueAt": "2026-12-10T12:00:00+00:00",
-      "url": null
+      "url": "https://www.threads.com/@sashiosae_rescue/post/DgxHOPkGxMs"
     },
     "2026-12-11/reel/instagram": {
       "status": "scheduled",
@@ -422,13 +422,13 @@
     "2026-12-12/post/instagram": {
       "status": "scheduled",
       "id": "6b193d033f34dee2e8977399",
-      "dueAt": "2026-12-12T12:00:00.000Z",
+      "dueAt": "2026-12-12T12:00:00+00:00",
       "url": null
     },
     "2026-12-12/post/threads": {
       "status": "scheduled",
       "id": "6b193d06f7caff549d01b80a",
-      "dueAt": "2026-12-12T12:00:00.000Z",
+      "dueAt": "2026-12-12T12:00:00+00:00",
       "url": null
     }
   },
@@ -464,7 +464,8 @@
     "住宅ローンの次の引落しが難しそうなら、返済予定表と毎月の収入・固定費を手元に。借入先へ相談する際、いつから支払いが難しくなりそうかを伝えやすくなります。",
     "住宅ローンに関する留守電が入ったら、名乗った部署と着信日時を手元に控えましょう。折り返し先は、契約書や借入先の公式サイトでも確認できます。",
     "話し始めるのが難しいときは、届いた書類の表題と、今いちばん一緒に確認したいことを紙に書いておくと、どこから話すか決めやすくなります。",
-    "封筒を開けたら、書類の表題と差出人を確認。全ページを手元にそろえ、記載された連絡先や回答日の欄に目印を付けておくと、問い合わせの際に見返せます。"
+    "封筒を開けたら、書類の表題と差出人を確認。全ページを手元にそろえ、記載された連絡先や回答日の欄に目印を付けておくと、問い合わせの際に見返せます。",
+    "電話で説明に迷いそうなら、支払いが難しくなったきっかけと、今後見込める収入の変化を別々にメモ。思い出せる範囲から準備できます。"
   ],
   "last_check": "2026-12-09T11:35:25.533364+00:00"
 }
