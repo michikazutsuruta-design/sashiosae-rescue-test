@@ -462,8 +462,10 @@
       "url": null
     },
     "2026-12-15/post/instagram": {
-      "status": "attempting",
-      "dueAt": "2026-12-15T12:00:00+00:00"
+      "status": "scheduled",
+      "id": "6b1d5fea669944ad5fdd6064",
+      "dueAt": "2026-12-15T12:00:00.000Z",
+      "url": null
     }
   },
   "history": [
