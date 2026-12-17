@@ -419,6 +419,16 @@
       "id": "18123155750048812",
       "sent_at": "2026-12-10T06:24:30.529232+00:00",
       "url": "https://www.threads.com/@littlecompassjapan/post/DgwgSUmFItw"
+    },
+    "2026-12-17/threads": {
+      "status": "observed_external",
+      "ids": [
+        "18042788387895225"
+      ],
+      "urls": [
+        "https://www.threads.com/@littlecompassjapan/post/DhCbL78kSle"
+      ],
+      "checked_at": "2026-12-17T11:26:36.217958+00:00"
     }
   },
   "checked_at": "2026-12-17T11:26:36.217958+00:00",
