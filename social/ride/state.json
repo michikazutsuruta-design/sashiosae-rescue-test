@@ -845,8 +845,12 @@
       "url": null
     },
     "2026-12-22/post/instagram": {
-      "status": "attempting",
-      "dueAt": "2026-12-22T13:00:00+00:00"
+      "id": "6b24c85dc0c7ba1de17c9e61",
+      "status": "scheduled",
+      "dueAt": "2026-12-22T13:00:00.000Z",
+      "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/0c88d693a7740cec519e71dce14f60df1ba1a42c/social/ride/2026-12-22-post/photo-first.jpg",
+      "caption": "From quiet evenings to time with friends, consider how a living room fits your plans. Official website in our profile.\n\n由自己靜靜休息，到同朋友相聚，客廳要點樣配合你嘅生活？撳個人檔案睇官方網站。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
+      "visual_version": "photo-first-editorial-v3-history"
     }
   },
   "history": [
