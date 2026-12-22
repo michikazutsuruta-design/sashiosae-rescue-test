@@ -546,22 +546,22 @@
       "url": "https://www.threads.com/@sashiosae_rescue/post/DhK3CxZoBsE"
     },
     "2026-12-21/reel/instagram": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b24c5164487d8c96924355c",
       "dueAt": "2026-12-21T06:00:00+00:00",
-      "url": null
+      "url": "https://www.instagram.com/reel/DhMybkxq6YN/"
     },
     "2026-12-21/post/instagram": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b24c51dfe56bf747cee2958",
       "dueAt": "2026-12-21T12:00:00+00:00",
-      "url": null
+      "url": "https://www.instagram.com/p/DhNcOpamzA4/"
     },
     "2026-12-21/post/threads": {
-      "status": "scheduled",
+      "status": "sent",
       "id": "6b24c52151188606e616c0c7",
       "dueAt": "2026-12-21T12:00:00+00:00",
-      "url": null
+      "url": "https://www.threads.com/@sashiosae_rescue/post/DhNcEddm7tS"
     },
     "2026-12-22/post/instagram": {
       "status": "scheduled",
@@ -596,13 +596,13 @@
     "2026-12-24/post/instagram": {
       "status": "scheduled",
       "id": "6b28bde769ca630ae27757a0",
-      "dueAt": "2026-12-24T12:00:00.000Z",
+      "dueAt": "2026-12-24T12:00:00+00:00",
       "url": null
     },
     "2026-12-24/post/threads": {
       "status": "scheduled",
       "id": "6b28bdeb69ca630ae2775855",
-      "dueAt": "2026-12-24T12:00:00.000Z",
+      "dueAt": "2026-12-24T12:00:00+00:00",
       "url": null
     }
   },
@@ -655,7 +655,8 @@
     "住宅ローンに関する留守電が入ったら、名乗った部署と着信日時を手元に控えましょう。折り返し先は、契約書や借入先の公式サイトでも確認できます。",
     "話し始めるのが難しいときは、届いた書類の表題と、今いちばん一緒に確認したいことを紙に書いておくと、どこから話すか決めやすくなります。",
     "封筒を開けたら、書類の表題と差出人を確認。全ページを手元にそろえ、記載された連絡先や回答日の欄に目印を付けておくと、問い合わせの際に見返せます。",
-    "電話で説明に迷いそうなら、支払いが難しくなったきっかけと、今後見込める収入の変化を別々にメモ。思い出せる範囲から準備できます。"
+    "電話で説明に迷いそうなら、支払いが難しくなったきっかけと、今後見込める収入の変化を別々にメモ。思い出せる範囲から準備できます。",
+    "実家の空き家を相談するなら、手元にある固定資産税の通知や建物の資料から探してみましょう。見つかった資料の名前だけでも、最初に伝える内容を整理できます。"
   ],
   "last_check": "2026-12-21T05:49:22.802052+00:00"
 }
