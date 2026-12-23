@@ -51,4 +51,65 @@ class Safeguards(unittest.TestCase):
         with patch.object(lcj,'graph',return_value=posts):
             self.assertEqual(len(lcj.today_posts('instagram','x','id',dt.date(2026,11,13))),1)
 
+
+class AutomaticPhotoSupply(unittest.TestCase):
+    def page(self, pageid=123, name='CC BY-SA 4.0', license_url='https://creativecommons.org/licenses/by-sa/4.0', restrictions=''):
+        fields={'LicenseShortName':name,'LicenseUrl':license_url,
+                'Artist':'<b>Photographer</b>','Credit':'<span>Own work</span>','Restrictions':restrictions}
+        return {'pageid':pageid,'title':'File:Mount Fuji from Lake Kawaguchi.jpg','imageinfo':[{
+            'mime':'image/jpeg','thumbwidth':960,'thumbheight':640,'sha1':'a'*39+str(pageid%10),
+            'thumburl':'https://thumb.wikimedia.org/photo.jpg',
+            'extmetadata':{k:{'value':v} for k,v in fields.items()}
+        }]}
+
+    def test_rejects_unapproved_license_and_restrictions(self):
+        day=dt.date(2026,12,23)
+        for page in [self.page(name='CC BY-NC 4.0',license_url='https://creativecommons.org/licenses/by-nc/4.0'),
+                     self.page(name='CC BY-SA 4.0',license_url='https://example.net/'),
+                     self.page(restrictions='personality rights')]:
+            self.assertIsNone(lcj.commons_candidate(page,'rural','Mount Fuji from Lake Kawaguchi',day))
+        accepted=lcj.commons_candidate(self.page(), 'rural','Mount Fuji from Lake Kawaguchi',day)
+        self.assertTrue(lcj.valid_photo_license(accepted))
+        self.assertEqual(accepted['attribution'],'Photographer')
+        self.assertEqual(accepted['license_name'],'CC BY-SA 4.0')
+
+    def test_rejects_nonscenery_title(self):
+        page=self.page()
+        page['title']='File:Portrait of a woman at Mount Fuji.jpg'
+        self.assertIsNone(lcj.commons_candidate(page,'rural','Mount Fuji from Lake Kawaguchi',dt.date(2026,12,23)))
+
+    def test_replenishes_only_unused_licensed_photo_and_persists(self):
+        now=dt.datetime(2026,12,23,6,tzinfo=dt.timezone.utc)
+        photo=lcj.commons_candidate(self.page(123),'rural','Mount Fuji from Lake Kawaguchi',now.date())
+        state={'journal':{'previous':{'photo':photo['file'],'source':photo['source']}}}
+        reply={'query':{'pages':[self.page(123),self.page(124)]}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(lcj,'BASE',Path(tmp)), \
+             patch.object(lcj,'SCENERY',(('rural','Mount Fuji from Lake Kawaguchi'),)), \
+             patch.object(lcj,'commons_request',return_value=reply), \
+             patch.object(lcj,'photo_bytes',return_value=b'photo') as download, patch.object(lcj,'persist') as persist:
+            result=lcj.replenish_photos([],state,now,target=1)
+            self.assertEqual([p['file'] for p in result],['lcj-commons-124.jpg'])
+            self.assertTrue((Path(tmp)/'media'/'lcj-commons-124.jpg').is_file())
+            self.assertEqual(json.loads((Path(tmp)/'photo-library.json').read_text()),result)
+            download.assert_called_once();persist.assert_called_once()
+
+    def test_no_download_with_adequate_stock(self):
+        pack=[{'file':str(i),'source':'https://example.com/'+str(i)} for i in range(lcj.PHOTO_LOW)]
+        with patch.object(lcj,'commons_request') as request:
+            self.assertEqual(lcj.replenish_photos(pack,{'journal':{}},dt.datetime.now(dt.timezone.utc)),pack)
+            request.assert_not_called()
+
+    def test_credit_and_threads_length(self):
+        day=dt.date(2026,12,23)
+        photo=lcj.commons_candidate(self.page(), 'rural','Mount Fuji from Lake Kawaguchi',day)
+        photo['attribution']='A'*55
+        topics=json.loads((HERE.parents[1]/'social/lcj/topics.json').read_text())
+        for topic in topics:
+            for platform in ('threads','instagram'):
+                text=lcj.caption_with_photo(topic,platform,day,photo)
+                self.assertIn(photo['attribution'],text)
+                self.assertIn(photo['source'],text)
+                self.assertIn(photo['license'],text)
+                if platform=='threads':self.assertLessEqual(len(text),500)
+
 if __name__=='__main__':unittest.main()

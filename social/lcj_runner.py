@@ -1,8 +1,9 @@
 """Little Compass Japan only. Durable, fail-closed daily publishing journal."""
-import argparse, base64, datetime as dt, hashlib, json, os, subprocess, time
+import argparse, base64, datetime as dt, hashlib, json, os, re, subprocess, time
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.error import HTTPError
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -13,6 +14,217 @@ USERNAME='littlecompassjapan'
 IG='17841427674452731'
 REPO='michikazutsuruta-design/sashiosae-rescue-test'
 FREE='https://littlecompassjapan.gumroad.com/l/japan-with-ease-free'
+
+# Curated Commons landscape categories (Japan only). Category members are browsed,
+# not free-form scraped from search engines. Photos and licenses are checked on acquisition.
+COMMONS_API='https://commons.wikimedia.org/w/api.php'
+COMMONS_UA='LittleCompassJapanPhotoSupply/1.0 (https://littlecompassjapan.gumroad.com/)'
+SCENERY=(
+    ('rural','Mount Fuji from Lake Kawaguchi'), ('winter','Mount Fuji from Lake Yamanaka'),
+    ('rural','Kamikochi'), ('rural','Shirakawa-go'), ('garden','Japanese gardens in Japan'),
+    ('garden','Bamboo forests in Japan'), ('rural','Lake Towada'), ('coast','Lake Mashū'),
+    ('coast','Cape Kamui'), ('winter','Mount Yotei'), ('rural','Nachi Falls'),
+    ('coast','Shiretoko Peninsula'), ('rural','Mount Aso'),
+)
+# Only explicit modern Creative Commons licenses allowing commercial redistribution.
+# BY-SA photos are resized only, and the copy is credited and kept under the same license.
+COMMONS_LICENSES={
+    'CC0':'https://creativecommons.org/publicdomain/zero/1.0/',
+    'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/',
+    'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/',
+}
+PHOTO_LOW=4
+PHOTO_TARGET=8
+MAX_IMAGE=8*1024*1024
+
+class _MetadataText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts=[]
+    def handle_data(self,data):
+        self.parts.append(data)
+
+def plain_metadata(value):
+    parser=_MetadataText()
+    parser.feed(value or '')
+    return ' '.join(''.join(parser.parts).split())
+
+def safe_https(url,hosts):
+    try:
+        parsed=urlparse(url)
+        return parsed.scheme=='https' and parsed.netloc in hosts and not parsed.username
+    except (TypeError,ValueError):
+        return False
+
+def commons_request(params):
+    data={'action':'query','format':'json','formatversion':2,'maxlag':5,**params}
+    request=Request(COMMONS_API+'?'+urlencode(data),headers={'User-Agent':COMMONS_UA})
+    with urlopen(request,timeout=15) as response:
+        result=json.load(response)
+    if 'error' in result:
+        raise RuntimeError('Commons API temporarily unavailable: '+str(result['error'].get('code','error')))
+    return result
+
+def commons_candidate(page,tag,category,day):
+    info=(page.get('imageinfo') or [{}])[0]; meta=info.get('extmetadata',{})
+    def value(key):
+        return meta.get(key,{}).get('value','')
+    pageid=page.get('pageid')
+    title=plain_metadata(page.get('title',''))
+    if not isinstance(pageid,int) or pageid<=0 or not title.lower().endswith(('.jpg','.jpeg')):
+        return None
+    if re.search(r'\b(map|diagram|illustration|drawing|painting|montage|collage|portrait|selfie|poster|logo|stamp|screenshot|people|person|man|woman|child|children|group|crowd|model|statue|signboard|signage)\b',title,re.I):
+        return None
+    if info.get('mime')!='image/jpeg' or plain_metadata(value('Restrictions')):
+        return None
+    # Accept photographers' own uploads only, avoiding second-hand licensing claims.
+    if plain_metadata(value('Credit'))!='Own work':
+        return None
+    name=plain_metadata(value('LicenseShortName'))
+    license_url=COMMONS_LICENSES.get(name)
+    declared=value('LicenseUrl').replace('http://','https://',1).rstrip('/')
+    if not license_url or declared not in (license_url.rstrip('/'),license_url+'deed.en'):
+        return None
+    author=plain_metadata(value('Artist'))
+    attribution=plain_metadata(value('Attribution')) or author
+    # Required attribution must fit both social platforms, never truncate author names.
+    if not author or not attribution or len(attribution)>55 or len(author)>80:
+        return None
+    if attribution.startswith('Photo by '):
+        attribution=attribution[len('Photo by '):]
+    width,height=info.get('thumbwidth',0),info.get('thumbheight',0)
+    if not isinstance(width,int) or not isinstance(height,int) or width<640 or height<480:
+        return None
+    if not .8<=width/height<=1.91:
+        return None
+    thumb=info.get('thumburl','')
+    if not safe_https(thumb,{'upload.wikimedia.org','thumb.wikimedia.org'}):
+        return None
+    sha=info.get('sha1','')
+    if not re.fullmatch(r'[0-9a-z]{31,40}',sha):
+        return None
+    return {
+        'file':f'lcj-commons-{pageid}.jpg','tag':tag,
+        'source':f'https://commons.wikimedia.org/?curid={pageid}',
+        'title':title,'author':author,'attribution':attribution,
+        'license':license_url,'license_name':name,'checked_at':day.isoformat(),
+        'commercial_use':True,'modification_allowed':True,
+        'attribution_required':name!='CC0','provider':'wikimedia-commons',
+        'category':category,'sha1':sha,'thumbnail_url':thumb,'resized':True,
+    }
+
+def valid_photo_license(item):
+    if not (item.get('source') and item.get('author') and item.get('checked_at')
+            and item.get('commercial_use') is True and item.get('modification_allowed') is True):
+        return False
+    if item.get('license')=='https://unsplash.com/license':
+        return True
+    return (item.get('provider')=='wikimedia-commons'
+            and item.get('license_name') in COMMONS_LICENSES
+            and item.get('license')==COMMONS_LICENSES[item['license_name']]
+            and re.fullmatch(r'https://commons\.wikimedia\.org/\?curid=[1-9][0-9]*',item['source'])
+            and bool(item.get('attribution')) and len(item['attribution'])<=55
+            and item.get('resized') is True)
+
+def photo_bytes(item):
+    url=item['thumbnail_url']
+    if not safe_https(url,{'upload.wikimedia.org','thumb.wikimedia.org'}):
+        raise ValueError('Unexpected Commons image host')
+    req=Request(url,headers={'User-Agent':COMMONS_UA})
+    with urlopen(req,timeout=20) as response:
+        if (not safe_https(response.geturl(),{'upload.wikimedia.org','thumb.wikimedia.org'})
+            or response.headers.get_content_type()!='image/jpeg'):
+            raise ValueError('Commons image is not a JPEG')
+        body=response.read(MAX_IMAGE+1)
+    if len(body)>MAX_IMAGE or len(body)<1024 or not body.startswith(b'\xff\xd8') or not body.endswith(b'\xff\xd9'):
+        raise ValueError('Invalid JPEG file')
+    return body
+
+def unused_photos(pack,journal):
+    used_files={entry.get('photo') for entry in journal.values()}
+    used_sources={entry.get('source','').rstrip('/') for entry in journal.values()}
+    used_sources.update(source.rstrip('/') for entry in journal.values() for source in entry.get('additional_sources',[]))
+    return [p for p in pack if p['file'] not in used_files and not any(
+        source.rstrip('/') in used_sources for source in [p['source'],*p.get('additional_sources',[])])]
+
+def replenish_photos(pack,state,now,target=PHOTO_TARGET):
+    journal=state.setdefault('journal',{})
+    if len(unused_photos(pack,journal))>=PHOTO_LOW:
+        return pack
+    day=now.astimezone(JST).date()
+    sources={p['source'].rstrip('/') for p in pack}
+    seen_sha={p.get('sha1') for p in pack if p.get('sha1')}
+    seen_sha.update(e.get('sha1') for e in journal.values() if e.get('sha1'))
+    used={e.get('source','').rstrip('/') for e in journal.values()}
+    used.update(s.rstrip('/') for e in journal.values() for s in e.get('additional_sources',[]))
+    media_dir=BASE/'media'
+    media_dir.mkdir(parents=True,exist_ok=True)
+    cursors=state.setdefault('photo_cursors',{})
+    offset=day.toordinal()%len(SCENERY)
+    added=0
+    deadline=time.monotonic()+180
+    # At most one new photo per category per pass, so the feed does not become one location.
+    for tag,category in SCENERY[offset:]+SCENERY[:offset]:
+        if len(unused_photos(pack,journal))>=target or time.monotonic()>=deadline:
+            break
+        params={'generator':'categorymembers','gcmtitle':'Category:'+category,
+            'gcmtype':'file','gcmlimit':20,'prop':'imageinfo',
+            'iiprop':'url|size|mime|sha1|extmetadata','iiurlwidth':960,
+            'iiextmetadatafilter':'LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions|Credit|ImageDescription'}
+        params.update(cursors.get(category,{}))
+        try:
+            result=commons_request(params)
+        except (OSError,ValueError,RuntimeError) as error:
+            print('Commons category unavailable: '+category+' ('+type(error).__name__+')')
+            continue
+        found=False;attempts=0
+        for page in result.get('query',{}).get('pages',[]):
+            item=commons_candidate(page,tag,category,day)
+            if not item or item['source'] in sources or item['source'] in used or item['sha1'] in seen_sha:
+                continue
+            path=media_dir/item['file']
+            if path.exists():
+                continue
+            if attempts>=2 or time.monotonic()>=deadline:
+                break
+            attempts+=1
+            try:
+                body=photo_bytes(item)
+            except (OSError,ValueError) as error:
+                print('Commons photo skipped: '+type(error).__name__)
+                continue
+            path.write_bytes(body)
+            pack.append(item)
+            sources.add(item['source']);seen_sha.add(item['sha1'])
+            added+=1;found=True
+            print('Added licensed Japan scenery: '+item['file']+' / '+item['license_name'])
+            break
+        # Exhaust the current page before advancing, then cycle back only at end.
+        if not found:
+            next_page=result.get('continue',{})
+            if next_page: cursors[category]=next_page
+            else: cursors.pop(category,None)
+    if added:
+        path=BASE/'photo-library.json'; temp=path.with_suffix('.tmp')
+        temp.write_text(json.dumps(pack,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+        temp.replace(path)
+    # Commit source JPEGs and manifest before Meta is asked to fetch a public URL.
+    persist(state)
+    print(f'LCJ photo supply: {len(unused_photos(pack,journal))} unused ({added} newly added)')
+    return pack
+
+def caption_with_photo(topic,platform,day,photo):
+    original=caption(topic,platform,day)
+    if photo.get('provider')!='wikimedia-commons':
+        return original
+    credit=f"Photo: {photo['attribution']} — {photo['license_name']} (resized)\n{photo['source']}\n{photo['license']}"
+    result=original+'\n\n'+credit
+    if platform=='threads' and len(result)>500:
+        # Keep the travel tip and full photographer/rights credit; simplify the CTA only.
+        result=topic['short']+'\n\nFree preview: '+FREE+'\n\n'+credit
+    if platform=='threads' and len(result)>500:
+        raise ValueError('Threads caption with required photo credit exceeds 500 characters')
+    return result
 
 def load(path, default):
     return json.loads(path.read_text(encoding='utf8')) if path.exists() else default
@@ -83,11 +295,8 @@ def due(now): return 14<=now.astimezone(JST).hour<24
 
 def media(state):
     pack=load(BASE/'photo-library.json',[])
-    if not pack: raise RuntimeError('No reviewed photos available')
     for item in pack:
-        if (not item.get('source') or not item.get('author') or not item.get('checked_at')
-            or item.get('license')!='https://unsplash.com/license'
-            or not item.get('commercial_use') or not item.get('modification_allowed')):
+        if not valid_photo_license(item):
             raise RuntimeError('Missing licensed source')
         path=BASE/'media'/item['file']
         if path.name!=item['file'] or not path.is_file():
@@ -167,13 +376,18 @@ def publish_one(platform,token,owner,state,now,topics,pack):
         photo=choose_photo(pack,state['journal'],topic_tags[topic_index%len(topic_tags)],planned_media)
         video=photo['file'].endswith('.mp4')
         if video and platform!='instagram': raise RuntimeError('Video plan is Instagram only')
-        url=f'https://raw.githubusercontent.com/{REPO}/main/social/lcj/media/'+photo['file']
+        ref='main'
+        if photo.get('provider')=='wikimedia-commons' and os.environ.get('GITHUB_ACTIONS')=='true':
+            ref=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+        url=f'https://raw.githubusercontent.com/{REPO}/{ref}/social/lcj/media/'+photo['file']
         with urlopen(url,timeout=60) as response:
             if response.status!=200 or not response.headers.get('Content-Type','').startswith('video/' if video else 'image/'):
                 raise RuntimeError('Public media unavailable')
-        text=caption(topic,platform,day)
+        text=caption_with_photo(topic,platform,day,photo)
         entry={'status':'preparing','text':text,'photo':photo['file'],'source':photo['source'],
                'started_at':now.isoformat()}
+        if photo.get('provider')=='wikimedia-commons':
+            entry.update(sha1=photo['sha1'],author=photo['author'],license=photo['license'],license_name=photo['license_name'])
         if photo.get('additional_sources'):
             entry['additional_sources']=photo['additional_sources']
         state['journal'][key]=entry;persist(state)
@@ -221,6 +435,7 @@ def main(operation):
     config=load(BASE/'config.json',{})
     if not config.get('enabled') or not due(now):
         print('Publishing disabled or outside same-day 14:00-23:59 JST window.');return
+    pack=replenish_photos(pack,state,now)
     errors=[]
     for platform,token,owner in [('instagram',tokens[0],IG),('threads',tokens[1],tokens[2])]:
         try: publish_one(platform,token,owner,state,now,topics,pack)
