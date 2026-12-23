@@ -27,6 +27,42 @@ class SocialCloudTests(unittest.TestCase):
         self.assertTrue(r.same_slot(existing,'ig',stamp))
         self.assertFalse(r.same_slot(existing,'threads',stamp))
 
+    def test_reviewed_historical_error_does_not_mask_other_failures(self):
+        now=dt.datetime(2026,12,23,6,9,tzinfo=dt.timezone.utc)
+        key='2026-12-14/reel/instagram'
+        config={'instagram':'ig','threads':'th','nonblocking_historical_errors':{key:'old'}}
+        post={'id':'old','channelId':'ig','status':'error','dueAt':'2026-12-14T06:00:00Z','externalLink':None}
+        state={'journal':{key:{'id':'old','status':'error','dueAt':'2026-12-14T06:00:00+00:00','url':None}}}
+        self.assertTrue(r.is_nonblocking_historical_error(post,state,config,now))
+        for changes in ({'id':'new'}, {'channelId':'th'}, {'dueAt':'2026-12-23T06:00:00Z'},
+                        {'externalLink':'https://example.com'}, {'status':'sent'}, {'dueAt':None}):
+            with self.subTest(changes=changes):
+                self.assertFalse(r.is_nonblocking_historical_error({**post,**changes},state,config,now))
+        self.assertFalse(r.is_nonblocking_historical_error(post,{'journal':{}},config,now))
+        self.assertFalse(r.is_nonblocking_historical_error(post,state,config,dt.datetime(2026,12,15,tzinfo=dt.timezone.utc)))
+        self.assertEqual(state['journal'][key]['status'],'error')
+
+    def test_monitor_preserves_old_error_but_fails_on_new_error(self):
+        import tempfile
+        key='2026-12-14/reel/instagram'
+        config={'enabled':True,'cloudflare_free_plan_confirmed':True,'instagram':'ig','threads':'th',
+                'nonblocking_historical_errors':{key:'old'}}
+        old={'id':'old','channelId':'ig','status':'error','dueAt':'2026-12-14T06:00:00Z','externalLink':None}
+        new={'id':'new','channelId':'th','status':'error','dueAt':'2026-12-23T06:00:00Z','externalLink':None}
+        state={'journal':{key:{'id':'old','status':'error','dueAt':old['dueAt'],'url':None}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); (root/'social').mkdir()
+            with patch.object(r,'ROOT',root), patch.object(r,'load',side_effect=[config,state,config,state]), \
+                 patch.object(r,'channels',return_value={'instagram':{'id':'ig'},'threads':{'id':'th'}}), \
+                 patch.object(r,'fetch_posts',side_effect=[[old],[old,new]]), \
+                 patch.object(r,'refresh_scheduled_links'), patch.object(r,'persist'), \
+                 patch.object(r,'graphql') as graphql:
+                r.run(monitor_only=True)
+                self.assertEqual(state['journal'][key]['status'],'error')
+                with self.assertRaisesRegex(RuntimeError,'Buffer publishing error: new'):
+                    r.run(monitor_only=True)
+                graphql.assert_not_called()
+
     def content(self):
         return {'title':'相談前のメモ','body':'相談で伝えたいことを、分かる範囲でメモしてみましょう。まだ分からないことも、質問として書き留めておくと振り返りやすくなります。',
                 'slides':['相談前にメモを','困りごとを整理','質問をまとめる','プロフィールの公式サイトへ']}

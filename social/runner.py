@@ -347,6 +347,28 @@ def checkpoint_media(state,config,path):
         time.sleep(5)
     raise RuntimeError('Media not publicly available yet; stopped before scheduling')
 
+def is_nonblocking_historical_error(post, state, config, now):
+    """Retain explicitly reviewed old errors without failing new monitoring runs.
+
+    This does not mark the post sent or retry it. Unlisted errors and mismatched
+    identities/slots remain actionable failures.
+    """
+    if post.get('status') != 'error' or post.get('externalLink'):
+        return False
+    for key, post_id in config.get('nonblocking_historical_errors', {}).items():
+        if post.get('id') != post_id:
+            continue
+        entry = state['journal'].get(key, {})
+        service = key.rsplit('/', 1)[-1]
+        stamp = parsed(post.get('dueAt'))
+        if (entry.get('id') == post_id and entry.get('status') == 'error'
+                and not entry.get('url') and post.get('channelId') == config.get(service)
+                and stamp and stamp == parsed(entry.get('dueAt'))
+                and stamp < now - dt.timedelta(days=7)):
+            return True
+    return False
+
+
 def run(monitor_only=False):
     config=load(CONFIG,{})
     if not config.get('enabled'):
@@ -367,7 +389,11 @@ def run(monitor_only=False):
             entry.update(status=remote['status'],url=remote.get('externalLink'))
     problems=[]
     for post in posts:
-        if post['status']=='error': problems.append(f'Buffer publishing error: {post["id"]}')
+        if post['status']=='error':
+            if is_nonblocking_historical_error(post, state, config, now):
+                print(f'WARNING: historical Buffer publishing error remains recorded (no replay): {post["id"]}')
+            else:
+                problems.append(f'Buffer publishing error: {post["id"]}')
         if post.get('dueAt') and parsed(post['dueAt'])<now-dt.timedelta(minutes=45):
             if post['status'] in ('scheduled','sending'): problems.append(f'Publication overdue: {post["id"]}')
             if post['status']=='sent' and not post.get('externalLink'): problems.append(f'Public URL missing: {post["id"]}')
