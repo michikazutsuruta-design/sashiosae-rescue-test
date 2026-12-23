@@ -431,7 +431,7 @@
       "checked_at": "2026-12-17T11:26:36.217958+00:00"
     },
     "2026-12-23/instagram": {
-      "status": "preparing",
+      "status": "ready",
       "text": "The next ticket should not require unpacking your whole bag.\n\nGive frequently used items a consistent place. Store important documents securely and separately from the things you take out often.\n\nBefore leaving a train seat or cafe table, pause for a quick phone, bag and ticket check. What do you find yourself searching for most?\n\nJapan With Ease: an English PDF companion for your first Japan trip. Japanese + romaji + English, practical checklists and planning pages. Free 12-page preview through the profile link.\n\n#JapanTravel #FirstTimeInJapan #LittleCompassJapan\n\nPhoto: Alpsdake — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=52410453\nhttps://creativecommons.org/licenses/by-sa/4.0/",
       "photo": "lcj-commons-52410453.jpg",
       "source": "https://commons.wikimedia.org/?curid=52410453",
@@ -439,7 +439,8 @@
       "sha1": "861ab661cc43ab3160ed87490721a39de93de7e5",
       "author": "Alpsdake",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "license_name": "CC BY-SA 4.0"
+      "license_name": "CC BY-SA 4.0",
+      "container": "18127964680922482"
     }
   },
   "checked_at": "2026-12-23T11:59:11.758647+00:00",
