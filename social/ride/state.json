@@ -873,12 +873,12 @@
     },
     "2026-12-24/post/instagram": {
       "id": "6b2767b0425e7504c4820fa4",
-      "status": "scheduled",
+      "status": "sent",
       "dueAt": "2026-12-24T13:00:00+00:00",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/26738824274838353cf9bd8bcf1633624bea8421/social/ride/2026-12-24-post/photo-first.jpg",
       "caption": "Picture an ordinary day at home, from your first coffee to winding down. Talk to us through the website in our profile.\n\n由第一杯咖啡，到夜晚放鬆，你想喺屋企過點樣嘅一日？撳個人檔案入面嘅官方網站同我哋傾吓。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
       "visual_version": "photo-first-editorial-v3-history",
-      "url": null
+      "url": "https://www.instagram.com/p/DhVRjVLFd8m/"
     },
     "2026-12-25/reel/instagram": {
       "id": "6b28c0d569ca630ae278ab6e",
@@ -922,7 +922,8 @@
       "dueAt": "2026-12-28T07:00:00.000Z",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/95013098340e8d38188898d4b4e0e2f234ba88cc/social/ride/2026-12-28-reel/reel.mp4",
       "caption": "A window can frame a moment of calm. Consider the outlook you enjoy and explore our official website in the profile.\n\n窗外嘅風景，可以令你想停低一陣。你鍾意點樣嘅景觀？撳個人檔案睇官方網站。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
-      "visual_version": "photo-first-editorial-v3-history"
+      "visual_version": "photo-first-editorial-v3-history",
+      "url": null
     },
     "2026-12-28/post/instagram": {
       "id": "6b2cbcc52880381f193baa48",
@@ -930,7 +931,8 @@
       "dueAt": "2026-12-28T13:00:00.000Z",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/b05f546c1cda22e8e944aae8b8471df84b934565/social/ride/2026-12-28-post/photo-first.jpg",
       "caption": "Take a second look at the relationship between windows and living space. Our official website is linked in the profile.\n\n換個角度睇吓窗戶同客廳嘅關係，可能會留意到唔同細節。更多介紹請撳個人檔案嘅官方網站。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
-      "visual_version": "photo-first-editorial-v3-history"
+      "visual_version": "photo-first-editorial-v3-history",
+      "url": null
     }
   },
   "history": [
