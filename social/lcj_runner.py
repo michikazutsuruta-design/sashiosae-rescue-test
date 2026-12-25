@@ -429,7 +429,7 @@ def capture_insights(state,token,now):
     day=now.astimezone(JST).date().isoformat()
     reports=state.setdefault('traffic_reports',{})
     if reports.get(day,{}).get('status')=='ok':return
-    if reports.get(day,{}).get('format')==3:return
+    if reports.get(day,{}).get('format')==4:return
     try:
         from cryptography.hazmat.primitives import hashes,serialization
         from cryptography.hazmat.primitives.asymmetric import padding
@@ -441,22 +441,25 @@ def capture_insights(state,token,now):
         for row in data.get('data',[]):
             metric=row.get('name')
             if metric not in ('clicks','views'):continue
-            result[metric]={k:row[k] for k in ('period','values','total_value','value','description','breakdowns','total','data') if k in row}
+            result[metric]={k:row[k] for k in ('period','values','total_value','value','description','breakdowns','total','data','link_total_values') if k in row}
             result[metric]['fields']=sorted(row.keys())
         def valid(v):
             return type(v) is int or (isinstance(v,str) and v.isdecimal())
         clicks=result.get('clicks',{})
         total=clicks.get('total_value')
         complete=valid(clicks.get('value')) or valid(total.get('value') if isinstance(total,dict) else total) or any(valid(v.get('value')) for v in (clicks.get('values') or []))
+        links=clicks.get('link_total_values')
+        if isinstance(links,list) and links:
+            complete=complete or all(isinstance(x,dict) and valid(x.get('value')) for x in links)
         if not complete:print('::warning::Missing click count; no zero inferred')
         key=AESGCM.generate_key(bit_length=256)
         nonce=os.urandom(12)
         wrapped=public.encrypt(key,padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
         body=AESGCM(key).encrypt(nonce,json.dumps(result).encode(),day.encode())
-        reports[day]={'status':'ok' if complete else 'partial','format':3,'at':now.isoformat(),'sealed':base64.b64encode(wrapped+nonce+body).decode()}
+        reports[day]={'status':'ok' if complete else 'partial','format':4,'at':now.isoformat(),'sealed':base64.b64encode(wrapped+nonce+body).decode()}
     except Exception as error:
         status=str(error).split(';')[0] if re.fullmatch(r'Meta API HTTP [0-9]+; inspect before any retry',str(error)) else 'unavailable'
-        reports[day]={'status':status,'format':3,'at':now.isoformat(),'kind':type(error).__name__}
+        reports[day]={'status':status,'format':4,'at':now.isoformat(),'kind':type(error).__name__}
         print('::warning::Threads account insights unavailable. Do not interpret missing clicks as zero.')
     for old in sorted(reports)[:-45]:del reports[old]
     persist(state)
