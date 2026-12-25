@@ -2,7 +2,7 @@ name: Little Compass Japan cloud publishing
 on:
   push:
     branches: [main]
-    paths: ['social/lcj-monitor.request', 'social/lcj/trip-stories.json']
+    paths: ['social/lcj-monitor.request']
   workflow_dispatch:
     inputs:
       operation:
@@ -43,5 +43,5 @@ jobs:
         env:
           LCJ_INSTAGRAM_ACCESS_TOKEN: ${{ secrets.LCJ_INSTAGRAM_ACCESS_TOKEN }}
           LCJ_THREADS_ACCESS_TOKEN: ${{ secrets.LCJ_THREADS_ACCESS_TOKEN }}
-          OPERATION: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Publish due LCJ daily itinerary for 2026-12-25' && 'publish' || github.event_name == 'push' && 'monitor' || inputs.operation }}
+          OPERATION: ${{ github.event_name == 'push' && 'monitor' || inputs.operation }}
         run: python social/lcj_runner.py "${OPERATION:-publish}"
