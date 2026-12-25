@@ -428,30 +428,34 @@ def capture_insights(state,token,now):
     # Only encrypted aggregate counters enter the public journal. No post bodies or IDs.
     day=now.astimezone(JST).date().isoformat()
     reports=state.setdefault('traffic_reports',{})
-    if day in reports:return
+    if reports.get(day,{}).get('status')=='ok':return
+    if reports.get(day,{}).get('format')==2:return
     try:
         from cryptography.hazmat.primitives import hashes,serialization
         from cryptography.hazmat.primitives.asymmetric import padding
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
         public=serialization.load_der_public_key(base64.b64decode('MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwS0DsbubRP6KXQkSmNIooFNUPnAWp7su324ItrGtiifO2uBC2tkZBSo8L1JvuoX2xfPLpk1lfM3/mcCArX7T4zDv5M31yaV3EC9DHSmR8g/GZgKZn9rKaocXUtCAB/SkqNLfex0e0D4xdo6KGzkcV0DkczvKimGyDHkxcWaRIWaLsVT30pOCtEEyZ4lJ31N3yqZUHaeCJj9IH0YbVNWy2kw9PwFZCeDgZcsDV4iqM4cPYJtiraWPFJJUGVrjb53tKwhoKRlnCjjowAuS9UtStlqUhBqmg+EIEUnHIJhX6vSPGn5Aw9DbeohWqDR0Sfyx7jdA2kZeGe/6em96Cwah7/9Y4A4Tqk6m8vOUjDsi6elDuvEj+YPzkcmeHk8MmUWf+RH5KfSiHi0kHxocXDRI3uBEK8hf24DEY5PRLghihDfheHWDssW5cZEG8iBUNmoTSXlt+EXJ2RpFhbMpJWQowYIWFDF4tGP441v8HsC4wD2fc2TdS9PzvMYZVRun5BSZAgMBAAE='))
-        data=threads('me/threads_insights?metric=clicks,views',token)
+        end=int(now.timestamp())
+        data=threads('me/threads_insights?metric=clicks,views&since='+str(end-7*86400)+'&until='+str(end),token)
         result={}
         for row in data.get('data',[]):
             metric=row.get('name')
             if metric not in ('clicks','views'):continue
-            values=[(v.get('end_time'),v['value']) for v in row.get('values',[]) if type(v.get('value')) is int]
-            total=(row.get('total_value') or {}).get('value')
-            if values or type(total) is int:
-                result[metric]={'period':row.get('period'),'values':values,'total':total}
-        if 'clicks' not in result:raise ValueError('No click measurement')
+            result[metric]={k:row[k] for k in ('period','values','total_value','value','description') if k in row}
+        def valid(v):
+            return type(v) is int or (isinstance(v,str) and v.isdecimal())
+        clicks=result.get('clicks',{})
+        total=clicks.get('total_value')
+        complete=valid(clicks.get('value')) or valid(total.get('value') if isinstance(total,dict) else total) or any(valid(v.get('value')) for v in (clicks.get('values') or []))
+        if not complete:print('::warning::Missing click count; no zero inferred')
         key=AESGCM.generate_key(bit_length=256)
         nonce=os.urandom(12)
         wrapped=public.encrypt(key,padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
         body=AESGCM(key).encrypt(nonce,json.dumps(result).encode(),day.encode())
-        reports[day]={'status':'ok','at':now.isoformat(),'sealed':base64.b64encode(wrapped+nonce+body).decode()}
+        reports[day]={'status':'ok' if complete else 'partial','format':2,'at':now.isoformat(),'sealed':base64.b64encode(wrapped+nonce+body).decode()}
     except Exception as error:
         status=str(error).split(';')[0] if re.fullmatch(r'Meta API HTTP [0-9]+; inspect before any retry',str(error)) else 'unavailable'
-        reports[day]={'status':status,'at':now.isoformat()}
+        reports[day]={'status':status,'format':2,'at':now.isoformat(),'kind':type(error).__name__}
         print('::warning::Threads account insights unavailable. Do not interpret missing clicks as zero.')
     for old in sorted(reports)[:-45]:del reports[old]
     persist(state)
