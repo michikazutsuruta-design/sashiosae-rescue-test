@@ -424,10 +424,43 @@ def publish_one(platform,token,owner,state,now,topics,pack):
     entry['url']=detail.get('permalink');persist(state)
     print(platform+' published: '+str(entry['url']))
 
+def capture_insights(state,token,now):
+    # Only encrypted aggregate counters enter the public journal. No post bodies or IDs.
+    day=now.astimezone(JST).date().isoformat()
+    reports=state.setdefault('traffic_reports',{})
+    if day in reports:return
+    try:
+        from cryptography.hazmat.primitives import hashes,serialization
+        from cryptography.hazmat.primitives.asymmetric import padding
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        public=serialization.load_der_public_key(base64.b64decode('MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwS0DsbubRP6KXQkSmNIooFNUPnAWp7su324ItrGtiifO2uBC2tkZBSo8L1JvuoX2xfPLpk1lfM3/mcCArX7T4zDv5M31yaV3EC9DHSmR8g/GZgKZn9rKaocXUtCAB/SkqNLfex0e0D4xdo6KGzkcV0DkczvKimGyDHkxcWaRIWaLsVT30pOCtEEyZ4lJ31N3yqZUHaeCJj9IH0YbVNWy2kw9PwFZCeDgZcsDV4iqM4cPYJtiraWPFJJUGVrjb53tKwhoKRlnCjjowAuS9UtStlqUhBqmg+EIEUnHIJhX6vSPGn5Aw9DbeohWqDR0Sfyx7jdA2kZeGe/6em96Cwah7/9Y4A4Tqk6m8vOUjDsi6elDuvEj+YPzkcmeHk8MmUWf+RH5KfSiHi0kHxocXDRI3uBEK8hf24DEY5PRLghihDfheHWDssW5cZEG8iBUNmoTSXlt+EXJ2RpFhbMpJWQowYIWFDF4tGP441v8HsC4wD2fc2TdS9PzvMYZVRun5BSZAgMBAAE='))
+        data=threads('me/threads_insights?metric=clicks,views',token)
+        result={}
+        for row in data.get('data',[]):
+            metric=row.get('name')
+            if metric not in ('clicks','views'):continue
+            values=[(v.get('end_time'),v['value']) for v in row.get('values',[]) if type(v.get('value')) is int]
+            total=(row.get('total_value') or {}).get('value')
+            if values or type(total) is int:
+                result[metric]={'period':row.get('period'),'values':values,'total':total}
+        if 'clicks' not in result:raise ValueError('No click measurement')
+        key=AESGCM.generate_key(bit_length=256)
+        nonce=os.urandom(12)
+        wrapped=public.encrypt(key,padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
+        body=AESGCM(key).encrypt(nonce,json.dumps(result).encode(),day.encode())
+        reports[day]={'status':'ok','at':now.isoformat(),'sealed':base64.b64encode(wrapped+nonce+body).decode()}
+    except Exception as error:
+        status=str(error).split(';')[0] if re.fullmatch(r'Meta API HTTP [0-9]+; inspect before any retry',str(error)) else 'unavailable'
+        reports[day]={'status':status,'at':now.isoformat()}
+        print('::warning::Threads account insights unavailable. Do not interpret missing clicks as zero.')
+    for old in sorted(reports)[:-45]:del reports[old]
+    persist(state)
+
 def main(operation):
     now=dt.datetime.now(dt.timezone.utc)
     state=load(STATE,{'journal':{}})
     tokens=accounts(state,now)
+    if operation in ("publish","monitor"):capture_insights(state,tokens[1],now)
     pack=media(state)
     topics=load(BASE/'trip-stories.json',[])
     if len(topics)<14: raise RuntimeError('Insufficient reviewed topic library')
