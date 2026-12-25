@@ -75,6 +75,7 @@ def commons_candidate(page,tag,category,day):
         return None
     if re.search(r'\b(map|diagram|illustration|drawing|painting|montage|collage|portrait|selfie|poster|logo|stamp|screenshot|people|person|man|woman|child|children|group|crowd|model|statue|signboard|signage)\b',title,re.I):
         return None
+    if not scenic({'title':title}): return None
     if info.get('mime')!='image/jpeg' or plain_metadata(value('Restrictions')):
         return None
     # Accept photographers' own uploads only, avoiding second-hand licensing claims.
@@ -144,7 +145,7 @@ def unused_photos(pack,journal):
     used_files={entry.get('photo') for entry in journal.values()}
     used_sources={entry.get('source','').rstrip('/') for entry in journal.values()}
     used_sources.update(source.rstrip('/') for entry in journal.values() for source in entry.get('additional_sources',[]))
-    return [p for p in pack if p['file'] not in used_files and not any(
+    return [p for p in pack if scenic(p) and p['file'] not in used_files and not any(
         source.rstrip('/') in used_sources for source in [p['source'],*p.get('additional_sources',[])])]
 
 def replenish_photos(pack,state,now,target=PHOTO_TARGET):
@@ -219,9 +220,6 @@ def caption_with_photo(topic,platform,day,photo):
         return original
     credit=f"Photo: {photo['attribution']} — {photo['license_name']} (resized)\n{photo['source']}\n{photo['license']}"
     result=original+'\n\n'+credit
-    if platform=='threads' and len(result)>500:
-        # Keep the travel tip and full photographer/rights credit; simplify the CTA only.
-        result=topic['short']+'\n\nFree preview: '+FREE+'\n\n'+credit
     if platform=='threads' and len(result)>500:
         raise ValueError('Threads caption with required photo credit exceeds 500 characters')
     return result
@@ -312,7 +310,7 @@ def choose_photo(pack, journal, preferred_tags, planned=None):
     )
     def available(photo):
         sources=[photo['source'], *photo.get('additional_sources', [])]
-        return photo['file'] not in used_files and not any(
+        return scenic(photo) and photo['file'] not in used_files and not any(
             source.rstrip('/') in used_sources for source in sources
         )
     if planned and available(planned):
@@ -336,12 +334,31 @@ def today_posts(platform,token,owner,day):
         raise RuntimeError('Remote post history incomplete; inspect before publishing')
     return found
 
+def fresh_topic(topics,journal,platform):
+    entries=[e for k,e in journal.items() if k.endswith('/'+platform)]
+    used={e.get('story') for e in entries}
+    def norm(s): return re.sub(r'\W+','',s.casefold())
+    past=[norm(e.get('text') or '') for e in entries]
+    for item in topics:
+        if item['id'] in used: continue
+        if any(old.startswith(norm(item['short'])) for old in past): continue
+        return item
+    raise RuntimeError('Reviewed stories exhausted. Add new copy, never recycle.')
+
 def caption(topic,platform,day):
-    if platform=='threads':
-        value=topic['short']+'\n\nFree 12-page Japan With Ease preview: '+FREE+'?utm_source=threads&utm_medium=social&utm_campaign=daily&utm_content='+day.isoformat()
-        if len(value)>500: raise ValueError('Threads caption too long')
-        return value
-    return topic['body']+'\n\nJapan With Ease: an English PDF companion for your first Japan trip. Japanese + romaji + English, practical checklists and planning pages. Free 12-page preview through the profile link.\n\n#JapanTravel #FirstTimeInJapan #LittleCompassJapan'
+    text=topic['short'] if platform=='threads' else topic['body']
+    product=topic.get('product','-')
+    if product=='-': return text
+    if platform=='instagram':
+        return text+'\n\n'+topic['cta']+' · See the guide in our profile.\n#JapanTravel #FirstTripToJapan'
+    url=FREE.rsplit('/',1)[0]+'/'+product+'?'+urlencode(dict(
+        utm_source='threads',utm_medium='social',utm_campaign='trip'+day.strftime('%y%m%d')))
+    value=text+'\n\n'+topic['cta']+'\n'+url
+    if len(value)>500: raise ValueError('Threads caption too long')
+    return value
+
+def scenic(item):
+    return not re.search(r'manhole|parking|bicycle|container|nyumetsuzu|gurilandribs|drain cover|trash|signpost|駐輪|駐車|マンホール',item.get('title',''),re.I)
 
 def publish_one(platform,token,owner,state,now,topics,pack):
     day=now.astimezone(JST).date(); key=day.isoformat()+'/'+platform
@@ -355,25 +372,16 @@ def publish_one(platform,token,owner,state,now,topics,pack):
     if entry and entry.get('status') in ('preparing','publishing','unknown'):
         raise RuntimeError('Uncertain previous mutation for '+key+'; no resend')
     if entry is None:
-        offset=(day-dt.date(2026,11,12)).days
-        topic_index=offset%len(topics)
-        topic=topics[topic_index]
-        topic_tags=[
-            ('street','rail'), ('food','street'), ('garden','coast'),
-            ('rural','coast'), ('food','street'), ('street','rural'),
-            ('rail','street'), ('temple','garden'), ('rail','street'),
-            ('street','food'), ('street','rail'), ('winter','garden'),
-            ('rail','street'), ('rural','coast'),
-        ]
+        topic=fresh_topic(topics,state['journal'],platform)
         planned_media=None
         planned=load(BASE/'growth-plan.json',{}).get(day.isoformat(),{}).get(platform)
         if planned:
-            topic=planned['topic']; planned_media=planned['media']
+            planned_media=planned['media']
             if (Path(planned_media['file']).name!=planned_media['file'] or not planned_media.get('source')
                 or planned_media.get('license')!='https://unsplash.com/license'
                 or not planned_media.get('commercial_use') or not planned_media.get('modification_allowed')):
                 raise RuntimeError('Unverified planned media')
-        photo=choose_photo(pack,state['journal'],topic_tags[topic_index%len(topic_tags)],planned_media)
+        photo=choose_photo(pack,state['journal'],(topic['tag'],'garden','coast','rural','winter'),planned_media)
         video=photo['file'].endswith('.mp4')
         if video and platform!='instagram': raise RuntimeError('Video plan is Instagram only')
         ref='main'
@@ -384,7 +392,7 @@ def publish_one(platform,token,owner,state,now,topics,pack):
             if response.status!=200 or not response.headers.get('Content-Type','').startswith('video/' if video else 'image/'):
                 raise RuntimeError('Public media unavailable')
         text=caption_with_photo(topic,platform,day,photo)
-        entry={'status':'preparing','text':text,'photo':photo['file'],'source':photo['source'],
+        entry={'status':'preparing','story':topic['id'],'product':topic['product'],'text':text,'photo':photo['file'],'source':photo['source'],
                'started_at':now.isoformat()}
         if photo.get('provider')=='wikimedia-commons':
             entry.update(sha1=photo['sha1'],author=photo['author'],license=photo['license'],license_name=photo['license_name'])
@@ -421,7 +429,7 @@ def main(operation):
     state=load(STATE,{'journal':{}})
     tokens=accounts(state,now)
     pack=media(state)
-    topics=load(BASE/'topics.json',[])
+    topics=load(BASE/'trip-stories.json',[])
     if len(topics)<14: raise RuntimeError('Insufficient reviewed topic library')
     for topic in topics:
         for platform in ('instagram','threads'): caption(topic,platform,now.astimezone(JST).date())
