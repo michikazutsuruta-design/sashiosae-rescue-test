@@ -429,19 +429,20 @@ def capture_insights(state,token,now):
     day=now.astimezone(JST).date().isoformat()
     reports=state.setdefault('traffic_reports',{})
     if reports.get(day,{}).get('status')=='ok':return
-    if reports.get(day,{}).get('format')==2:return
+    if reports.get(day,{}).get('format')==3:return
     try:
         from cryptography.hazmat.primitives import hashes,serialization
         from cryptography.hazmat.primitives.asymmetric import padding
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
         public=serialization.load_der_public_key(base64.b64decode('MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwS0DsbubRP6KXQkSmNIooFNUPnAWp7su324ItrGtiifO2uBC2tkZBSo8L1JvuoX2xfPLpk1lfM3/mcCArX7T4zDv5M31yaV3EC9DHSmR8g/GZgKZn9rKaocXUtCAB/SkqNLfex0e0D4xdo6KGzkcV0DkczvKimGyDHkxcWaRIWaLsVT30pOCtEEyZ4lJ31N3yqZUHaeCJj9IH0YbVNWy2kw9PwFZCeDgZcsDV4iqM4cPYJtiraWPFJJUGVrjb53tKwhoKRlnCjjowAuS9UtStlqUhBqmg+EIEUnHIJhX6vSPGn5Aw9DbeohWqDR0Sfyx7jdA2kZeGe/6em96Cwah7/9Y4A4Tqk6m8vOUjDsi6elDuvEj+YPzkcmeHk8MmUWf+RH5KfSiHi0kHxocXDRI3uBEK8hf24DEY5PRLghihDfheHWDssW5cZEG8iBUNmoTSXlt+EXJ2RpFhbMpJWQowYIWFDF4tGP441v8HsC4wD2fc2TdS9PzvMYZVRun5BSZAgMBAAE='))
         end=int(now.timestamp())
-        data=threads('me/threads_insights?metric=clicks,views&since='+str(end-7*86400)+'&until='+str(end),token)
+        data=threads('me/threads_insights?metric=clicks,views&since='+str(end-30*86400)+'&until='+str(end),token)
         result={}
         for row in data.get('data',[]):
             metric=row.get('name')
             if metric not in ('clicks','views'):continue
-            result[metric]={k:row[k] for k in ('period','values','total_value','value','description') if k in row}
+            result[metric]={k:row[k] for k in ('period','values','total_value','value','description','breakdowns','total','data') if k in row}
+            result[metric]['fields']=sorted(row.keys())
         def valid(v):
             return type(v) is int or (isinstance(v,str) and v.isdecimal())
         clicks=result.get('clicks',{})
@@ -452,10 +453,10 @@ def capture_insights(state,token,now):
         nonce=os.urandom(12)
         wrapped=public.encrypt(key,padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
         body=AESGCM(key).encrypt(nonce,json.dumps(result).encode(),day.encode())
-        reports[day]={'status':'ok' if complete else 'partial','format':2,'at':now.isoformat(),'sealed':base64.b64encode(wrapped+nonce+body).decode()}
+        reports[day]={'status':'ok' if complete else 'partial','format':3,'at':now.isoformat(),'sealed':base64.b64encode(wrapped+nonce+body).decode()}
     except Exception as error:
         status=str(error).split(';')[0] if re.fullmatch(r'Meta API HTTP [0-9]+; inspect before any retry',str(error)) else 'unavailable'
-        reports[day]={'status':status,'format':2,'at':now.isoformat(),'kind':type(error).__name__}
+        reports[day]={'status':status,'format':3,'at':now.isoformat(),'kind':type(error).__name__}
         print('::warning::Threads account insights unavailable. Do not interpret missing clicks as zero.')
     for old in sorted(reports)[:-45]:del reports[old]
     persist(state)
