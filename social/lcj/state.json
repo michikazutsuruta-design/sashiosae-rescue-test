@@ -508,7 +508,7 @@
       "url": "https://www.instagram.com/p/DhXCD8qD6Sj/"
     },
     "2026-12-25/threads": {
-      "status": "preparing",
+      "status": "ready",
       "story": "openjaw261225",
       "product": "lrlur",
       "text": "7 nights in Japan. How many hotels? Try 2. Fly into Tokyo, stay 4 nights, then 3 in Kyoto. Visit Osaka for dinner and fly out of Kansai.\n\nEdit a 7, 10 or 14-day plan · $3\nhttps://littlecompassjapan.gumroad.com/l/lrlur?utm_source=threads&utm_medium=social&utm_campaign=trip261225\n\nPhoto: Suicasmo — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=92260189\nhttps://creativecommons.org/licenses/by-sa/4.0/",
@@ -518,7 +518,8 @@
       "sha1": "7bc094438664095c8956de37ee4e3538c5fd3d45",
       "author": "Suicasmo",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "license_name": "CC BY-SA 4.0"
+      "license_name": "CC BY-SA 4.0",
+      "container": "17889305856594615"
     }
   },
   "checked_at": "2026-12-25T05:31:09.568406+00:00",
