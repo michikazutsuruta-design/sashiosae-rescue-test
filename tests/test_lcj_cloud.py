@@ -112,4 +112,27 @@ class AutomaticPhotoSupply(unittest.TestCase):
                 self.assertIn(photo['license'],text)
                 if platform=='threads':self.assertLessEqual(len(text),500)
 
+class StoryChecks(unittest.TestCase):
+    def test_library_cannot_cycle(self):
+        stories=lcj.load(lcj.BASE/'trip-stories.json',[])
+        self.assertGreaterEqual(len(stories),30)
+        history={}
+        for i,story in enumerate(stories):
+            self.assertEqual(lcj.fresh_topic(stories,history,'threads'),story)
+            history[str(i)+'/threads']={'story':story['id'],'text':story['short']}
+        with self.assertRaises(RuntimeError):lcj.fresh_topic(stories,history,'threads')
+        self.assertEqual(lcj.fresh_topic(stories,history,'instagram'),stories[0])
+
+    def test_source_survives_photo_credit(self):
+        day=dt.date(2026,12,25)
+        photo=dict(provider='wikimedia-commons',attribution='X'*55,source='https://commons.wikimedia.org/?curid=123456789',license_name='CC BY-SA 4.0',license='https://creativecommons.org/licenses/by-sa/4.0/')
+        for story in lcj.load(lcj.BASE/'trip-stories.json',[]):
+            caption=lcj.caption_with_photo(story,'threads',day,photo)
+            self.assertIn(photo['source'],caption)
+            self.assertLessEqual(len(caption),500)
+            if story['product']=='-':
+                self.assertNotIn('gumroad.com',caption)
+            else:
+                self.assertIn('/l/'+story['product']+'?utm_source=threads&utm_medium=social&utm_campaign=trip261225',caption)
+
 if __name__=='__main__':unittest.main()
