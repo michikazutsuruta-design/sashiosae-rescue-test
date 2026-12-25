@@ -1,5 +1,8 @@
 name: Little Compass Japan cloud publishing
 on:
+  push:
+    branches: [main]
+    paths: ['social/lcj-monitor.request']
   workflow_dispatch:
     inputs:
       operation:
@@ -40,5 +43,5 @@ jobs:
         env:
           LCJ_INSTAGRAM_ACCESS_TOKEN: ${{ secrets.LCJ_INSTAGRAM_ACCESS_TOKEN }}
           LCJ_THREADS_ACCESS_TOKEN: ${{ secrets.LCJ_THREADS_ACCESS_TOKEN }}
-          OPERATION: ${{ inputs.operation }}
+          OPERATION: ${{ github.event_name == 'push' && 'monitor' || inputs.operation }}
         run: python social/lcj_runner.py "${OPERATION:-publish}"
