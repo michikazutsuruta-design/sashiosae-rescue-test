@@ -424,12 +424,12 @@ def publish_one(platform,token,owner,state,now,topics,pack):
     entry['url']=detail.get('permalink');persist(state)
     print(platform+' published: '+str(entry['url']))
 
-def capture_insights(state,token,now):
+def capture_insights(state,token,now,refresh=False):
     # Only encrypted aggregate counters enter the public journal. No post bodies or IDs.
     day=now.astimezone(JST).date().isoformat()
     reports=state.setdefault('traffic_reports',{})
-    if reports.get(day,{}).get('status')=='ok':return
-    if reports.get(day,{}).get('format')==4:return
+    if not refresh and reports.get(day,{}).get('format')==4:return
+    previous=reports.get(day)
     try:
         from cryptography.hazmat.primitives import hashes,serialization
         from cryptography.hazmat.primitives.asymmetric import padding
@@ -461,6 +461,8 @@ def capture_insights(state,token,now):
         status=str(error).split(';')[0] if re.fullmatch(r'Meta API HTTP [0-9]+; inspect before any retry',str(error)) else 'unavailable'
         reports[day]={'status':status,'format':4,'at':now.isoformat(),'kind':type(error).__name__}
         print('::warning::Threads account insights unavailable. Do not interpret missing clicks as zero.')
+    if previous and previous.get('status')=='ok' and reports[day]['status']!='ok':
+        reports[day]=previous
     for old in sorted(reports)[:-45]:del reports[old]
     persist(state)
 
@@ -468,7 +470,7 @@ def main(operation):
     now=dt.datetime.now(dt.timezone.utc)
     state=load(STATE,{'journal':{}})
     tokens=accounts(state,now)
-    if operation in ("publish","monitor"):capture_insights(state,tokens[1],now)
+    if operation in ("publish","monitor"):capture_insights(state,tokens[1],now,refresh=operation=="monitor")
     pack=media(state)
     topics=load(BASE/'trip-stories.json',[])
     if len(topics)<14: raise RuntimeError('Insufficient reviewed topic library')
