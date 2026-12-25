@@ -1,0 +1,242 @@
+[
+  {
+    "id": "tripA1",
+    "tag": "coast",
+    "product": "ejddwr",
+    "short": "One free day from Tokyo? Pick Kamakura for temples by the sea or Hakone for a hot spring stay. Which would you give up?",
+    "cta": "Compare 12 stops with maps · $3",
+    "body": "One free day from Tokyo? Pick Kamakura for temples by the sea or Hakone for a hot spring stay. Which would you give up?"
+  },
+  {
+    "id": "tripA2",
+    "tag": "garden",
+    "product": "-",
+    "short": "Would you still go to Hakone if Fuji were hidden all day? If a hot bath and lake views sound good anyway, keep it on your list.",
+    "cta": "",
+    "body": "Would you still go to Hakone if Fuji were hidden all day? If a hot bath and lake views sound good anyway, keep it on your list."
+  },
+  {
+    "id": "tripA3",
+    "tag": "street",
+    "product": "lrlur",
+    "short": "Seven nights in Japan can mean just two check-ins. Try four nights in Tokyo and three in Kyoto, with Nara as a day trip.",
+    "cta": "7, 10 or 14 days · $3",
+    "body": "Seven nights in Japan can mean just two check-ins. Try four nights in Tokyo and three in Kyoto, with Nara as a day trip."
+  },
+  {
+    "id": "tripA4",
+    "tag": "rail",
+    "product": "-",
+    "short": "Tokyo hotel test: map the trip from the airport to the lobby, bags in hand. Would you trade a bigger room for one less transfer?",
+    "cta": "",
+    "body": "Tokyo hotel test: map the trip from the airport to the lobby, bags in hand. Would you trade a bigger room for one less transfer?"
+  },
+  {
+    "id": "tripA5",
+    "tag": "temple",
+    "product": "ejddwr",
+    "short": "Nara or Himeji? Pick a walk from the park to Todai-ji for temples, or make the castle your main event. Both on one day? I'd cut one.",
+    "cta": "12 places on your phone · $3",
+    "body": "Nara or Himeji? Pick a walk from the park to Todai-ji for temples, or make the castle your main event. Both on one day? I'd cut one."
+  },
+  {
+    "id": "tripA6",
+    "tag": "winter",
+    "product": "-",
+    "short": "A Tokyo day for two people with different wish lists: each pick one stop, then find lunch between them. What would you pick?",
+    "cta": "",
+    "body": "A Tokyo day for two people with different wish lists: each pick one stop, then find lunch between them. What would you pick?"
+  },
+  {
+    "id": "tripA7",
+    "tag": "street",
+    "product": "cnied",
+    "short": "Landing late in Japan? Before you book a hotel, compare its check-in deadline with your route from the airport. Leave room for delays.",
+    "cta": "First 24 hours checklist · $3",
+    "body": "Landing late in Japan? Before you book a hotel, compare its check-in deadline with your route from the airport. Leave room for delays."
+  },
+  {
+    "id": "tripA8",
+    "tag": "garden",
+    "product": "-",
+    "short": "Two Kyoto mornings, two early starts? Give one to the place you most want to see and keep the other for a slow breakfast.",
+    "cta": "",
+    "body": "Two Kyoto mornings, two early starts? Give one to the place you most want to see and keep the other for a slow breakfast."
+  },
+  {
+    "id": "tripA9",
+    "tag": "rural",
+    "product": "dggege",
+    "short": "Splitting a Japan trip budget? Write the hotel cost per room and the train fares per person. Mix those up and the total changes fast.",
+    "cta": "Phone budget planner · $3",
+    "body": "Splitting a Japan trip budget? Write the hotel cost per room and the train fares per person. Mix those up and the total changes fast."
+  },
+  {
+    "id": "tripA10",
+    "tag": "coast",
+    "product": "-",
+    "short": "Is Miyajima a quick photo stop on your plan? Look up the tide for your date first. Would you rather see the gate over water or the shore?",
+    "cta": "",
+    "body": "Is Miyajima a quick photo stop on your plan? Look up the tide for your date first. Would you rather see the gate over water or the shore?"
+  },
+  {
+    "id": "tripA11",
+    "tag": "garden",
+    "product": "ejddwr",
+    "short": "Want a quieter change after Tokyo? Compare a garden walk in Kanazawa with an evening along the canals in Kurashiki. Check onward travel first.",
+    "cta": "Compare 12 stops · $3",
+    "body": "Want a quieter change after Tokyo? Compare a garden walk in Kanazawa with an evening along the canals in Kurashiki. Check onward travel first."
+  },
+  {
+    "id": "tripA12",
+    "tag": "rail",
+    "product": "-",
+    "short": "Check your last night in Japan backwards. Start with the time you want to reach the airport, then see which hotel areas still make sense.",
+    "cta": "",
+    "body": "Check your last night in Japan backwards. Start with the time you want to reach the airport, then see which hotel areas still make sense."
+  },
+  {
+    "id": "tripA13",
+    "tag": "street",
+    "product": "rhqsp",
+    "short": "The closest Tokyo station exit can be a long walk with a suitcase. Save the exit with a lift as well as the one beside your hotel.",
+    "cta": "Tokyo exits guide · $3",
+    "body": "The closest Tokyo station exit can be a long walk with a suitcase. Save the exit with a lift as well as the one beside your hotel."
+  },
+  {
+    "id": "tripA14",
+    "tag": "food",
+    "product": "-",
+    "short": "For your first Osaka dinner, save a neighbourhood and a backup restaurant within walking distance. How long would you queue for your first pick?",
+    "cta": "",
+    "body": "For your first Osaka dinner, save a neighbourhood and a backup restaurant within walking distance. How long would you queue for your first pick?"
+  },
+  {
+    "id": "tripA15",
+    "tag": "coast",
+    "product": "lrlur",
+    "short": "Ten nights, three bases. Try Tokyo for four, Kyoto for four and Hiroshima for two if you fly home from western Japan. Map the return first.",
+    "cta": "Compare trip lengths · $3",
+    "body": "Ten nights, three bases. Try Tokyo for four, Kyoto for four and Hiroshima for two if you fly home from western Japan. Map the return first."
+  },
+  {
+    "id": "tripA16",
+    "tag": "temple",
+    "product": "-",
+    "short": "Fushimi Inari and Arashiyama look close on a list. Pin them on a Kyoto map before promising yourself both before lunch.",
+    "cta": "",
+    "body": "Fushimi Inari and Arashiyama look close on a list. Pin them on a Kyoto map before promising yourself both before lunch."
+  },
+  {
+    "id": "tripA17",
+    "tag": "rail",
+    "product": "ovtkm",
+    "short": "Arriving before check-in? Ask whether your hotel takes bags early and where to collect them. A detour across town can eat your afternoon.",
+    "cta": "Luggage options · $3",
+    "body": "Arriving before check-in? Ask whether your hotel takes bags early and where to collect them. A detour across town can eat your afternoon."
+  },
+  {
+    "id": "tripA18",
+    "tag": "winter",
+    "product": "-",
+    "short": "What would you drop from a first Japan trip to get one more night in your favourite city? Try crossing it off before you book.",
+    "cta": "",
+    "body": "What would you drop from a first Japan trip to get one more night in your favourite city? Try crossing it off before you book."
+  },
+  {
+    "id": "tripA19",
+    "tag": "street",
+    "product": "ejddwr",
+    "short": "Kyoto or Osaka as your base? Picture the walk home after dinner. Do you want the lights of Dotonbori or a head start on Kyoto temples?",
+    "cta": "12 stops with maps · $3",
+    "body": "Kyoto or Osaka as your base? Picture the walk home after dinner. Do you want the lights of Dotonbori or a head start on Kyoto temples?"
+  },
+  {
+    "id": "tripA20",
+    "tag": "rural",
+    "product": "-",
+    "short": "Try this before adding a small town to a Japan itinerary. Look up the trip back first. Would you still go if you missed that connection?",
+    "cta": "",
+    "body": "Try this before adding a small town to a Japan itinerary. Look up the trip back first. Would you still go if you missed that connection?"
+  },
+  {
+    "id": "tripA21",
+    "tag": "garden",
+    "product": "japan-with-ease-free",
+    "short": "Travelling to Japan with someone who plans differently? Each save one must-do, one maybe and one thing you'd happily skip. Compare notes.",
+    "cta": "Free 12-page preview",
+    "body": "Travelling to Japan with someone who plans differently? Each save one must-do, one maybe and one thing you'd happily skip. Compare notes."
+  },
+  {
+    "id": "tripA22",
+    "tag": "rail",
+    "product": "-",
+    "short": "A train change in Japan looks easy on paper. Zoom in on the station names. Are you changing platforms or walking to another station?",
+    "cta": "",
+    "body": "A train change in Japan looks easy on paper. Zoom in on the station names. Are you changing platforms or walking to another station?"
+  },
+  {
+    "id": "tripA23",
+    "tag": "street",
+    "product": "dggege",
+    "short": "That cheaper room outside central Tokyo? Add the extra return fares for everyone, every day. Then compare the two totals.",
+    "cta": "Trip budget worksheet · $3",
+    "body": "That cheaper room outside central Tokyo? Add the extra return fares for everyone, every day. Then compare the two totals."
+  },
+  {
+    "id": "tripA24",
+    "tag": "temple",
+    "product": "-",
+    "short": "Kyoto with a tired travel partner? Agree on a meeting spot before you split up. Save a photo of the exact entrance, not just the temple name.",
+    "cta": "",
+    "body": "Kyoto with a tired travel partner? Agree on a meeting spot before you split up. Save a photo of the exact entrance, not just the temple name."
+  },
+  {
+    "id": "tripA25",
+    "tag": "coast",
+    "product": "ejddwr",
+    "short": "Hiroshima and Miyajima on your list? Give the Peace Memorial Park its own time. Put the island on a separate morning if you can.",
+    "cta": "Build a 12-place shortlist · $3",
+    "body": "Hiroshima and Miyajima on your list? Give the Peace Memorial Park its own time. Put the island on a separate morning if you can."
+  },
+  {
+    "id": "tripA26",
+    "tag": "winter",
+    "product": "-",
+    "short": "A winter trip to Japan looks different after dark. Put the scenic walk first and move the shopping to the evening. Which view comes first?",
+    "cta": "",
+    "body": "A winter trip to Japan looks different after dark. Put the scenic walk first and move the shopping to the evening. Which view comes first?"
+  },
+  {
+    "id": "tripA27",
+    "tag": "rail",
+    "product": "cnied",
+    "short": "Before flying to Japan, write down how to get from your arrival terminal to your first train. Save a second route in case you land late.",
+    "cta": "Arrival checklist · $3",
+    "body": "Before flying to Japan, write down how to get from your arrival terminal to your first train. Save a second route in case you land late."
+  },
+  {
+    "id": "tripA28",
+    "tag": "street",
+    "product": "-",
+    "short": "Tokyo has room for a whole day in one neighbourhood. Pick a station, a lunch spot and one street to wander. Where would you start?",
+    "cta": "",
+    "body": "Tokyo has room for a whole day in one neighbourhood. Pick a station, a lunch spot and one street to wander. Where would you start?"
+  },
+  {
+    "id": "tripA29",
+    "tag": "garden",
+    "product": "lrlur",
+    "short": "Returning to Tokyo for your flight? Try splitting your Tokyo stay. Sightsee at the start and leave the shopping for the last night.",
+    "cta": "7, 10 or 14 days · $3",
+    "body": "Returning to Tokyo for your flight? Try splitting your Tokyo stay. Sightsee at the start and leave the shopping for the last night."
+  },
+  {
+    "id": "tripA30",
+    "tag": "rural",
+    "product": "-",
+    "short": "The best blank space in a Japan itinerary might be the morning after a long train ride. What would you do with no bookings until lunch?",
+    "cta": "",
+    "body": "The best blank space in a Japan itinerary might be the morning after a long train ride. What would you do with no bookings until lunch?"
+  }
+]
