@@ -542,7 +542,7 @@
       "url": "https://www.instagram.com/p/DhaPgG-F6vI/"
     },
     "2026-12-26/threads": {
-      "status": "preparing",
+      "status": "ready",
       "story": "tripA1",
       "product": "ejddwr",
       "text": "One free day from Tokyo? Pick Kamakura for temples by the sea or Hakone for a hot spring stay. Which would you give up?\n\nCompare 12 stops with maps · $3\nhttps://littlecompassjapan.gumroad.com/l/ejddwr?utm_source=threads&utm_medium=social&utm_campaign=trip261226\n\nPhoto: ZKang123 — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=195425233\nhttps://creativecommons.org/licenses/by-sa/4.0/",
@@ -552,7 +552,8 @@
       "sha1": "c13df745a471beb7910164358ad23670d7424c06",
       "author": "ZKang123",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "license_name": "CC BY-SA 4.0"
+      "license_name": "CC BY-SA 4.0",
+      "container": "17889588120594615"
     }
   },
   "checked_at": "2026-12-26T11:26:16.904758+00:00",
