@@ -559,7 +559,7 @@
       "url": "https://www.threads.com/@littlecompassjapan/post/DhaPiLAm_q9"
     },
     "2026-12-27/instagram": {
-      "status": "publishing",
+      "status": "sent",
       "story": "tripA2",
       "product": "-",
       "text": "Would you still go to Hakone if Fuji were hidden all day? If a hot bath and lake views sound good anyway, keep it on your list.\n\nPhoto: そらみみ — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=55050300\nhttps://creativecommons.org/licenses/by-sa/4.0/",
@@ -570,7 +570,9 @@
       "author": "そらみみ",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_name": "CC BY-SA 4.0",
-      "container": "18128797405922482"
+      "container": "18128797405922482",
+      "id": "18002505771113080",
+      "sent_at": "2026-12-27T11:35:51.079547+00:00"
     }
   },
   "checked_at": "2026-12-27T11:35:51.079547+00:00",
