@@ -973,7 +973,7 @@
     "2027-01-01/reel/instagram": {
       "id": "6b320be57b4f623d92d11c1f",
       "status": "scheduled",
-      "dueAt": "2027-01-01T07:00:00.000Z",
+      "dueAt": "2027-01-01T07:00:00+00:00",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/c89e0dfeef820a2d48eff726c53d18440285a95b/social/ride/2027-01-01-reel/reel.mp4",
       "caption": "Picture an ordinary day at home, from your first coffee to winding down. Talk to us through the website in our profile.\n\n由第一杯咖啡，到夜晚放鬆，你想喺屋企過點樣嘅一日？撳個人檔案入面嘅官方網站同我哋傾吓。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
       "visual_version": "photo-first-editorial-v3-history",
@@ -982,7 +982,7 @@
     "2027-01-01/post/instagram": {
       "id": "6b320beccd21efd262f1d20a",
       "status": "scheduled",
-      "dueAt": "2027-01-01T13:00:00.000Z",
+      "dueAt": "2027-01-01T13:00:00+00:00",
       "media": "https://raw.githubusercontent.com/michikazutsuruta-design/sashiosae-rescue-test/cb2a44ad62be3310a262f2e22d1dad0fe4b42ed9/social/ride/2027-01-01-post/photo-first.jpg",
       "caption": "Imagine the feeling of coming home. Which entrance details matter to you? Visit the official website linked in our profile.\n\n返到屋企嗰一刻，你最重視入口嘅邊啲細節？撳個人檔案入面嘅官方網站了解更多。\n\nRE/MAX RIDE | Ride Estate Co., Ltd.\nOfficial website / 官方網站: https://tinyurl.com/RIDEESTATE\n\nProperty photographs; current availability on enquiry.\n物業實景照片，最新放售情況請查詢。",
       "visual_version": "photo-first-editorial-v3-history",
@@ -1060,7 +1060,8 @@
     "Picture your morning routine in a light-filled room. Explore our official website through the profile.",
     "Think about the space your daily routines need, from reading to sharing a meal. Find our official website in the profile.",
     "Picture an ordinary day at home, from your first coffee to winding down. Talk to us through the website in our profile.",
-    "Imagine the feeling of coming home. Which entrance details matter to you? Visit the official website linked in our profile."
+    "Imagine the feeling of coming home. Which entrance details matter to you? Visit the official website linked in our profile.",
+    "Look closer at materials, light and the connections between rooms. Explore more through the official website in our profile."
   ],
   "token_refreshed_at": "2026-12-26T06:26:51.605617+00:00",
   "token_expires_at": "2027-02-24T06:26:51.605617+00:00",
