@@ -24,12 +24,60 @@
     "body": "Would you still go to Hakone if Fuji were hidden all day? If a hot bath and lake views sound good anyway, keep it on your list."
   },
   {
-    "id": "tripA3",
+    "id": "askDec28_1",
+    "tag": "winter",
+    "product": "japan-with-ease-free",
+    "short": "What if Mt Fuji is hidden? Copy this before booking a day trip.\nClear skies → __\nCloudy → __\nLast time I can change plans → __",
+    "cta": "Free 12-page sample",
+    "body": "What if Mt Fuji is hidden? Copy this before booking a day trip.\nClear skies → __\nCloudy → __\nLast time I can change plans → __\n\nWould you still make the trip without the view? Write down one thing you would enjoy either way. A lakeside walk or a long lunch might be enough. If the view is the whole point, check your booking terms before committing."
+  },
+  {
+    "id": "askDec28_2",
     "tag": "street",
+    "product": "-",
+    "short": "Where can I shop for kitchenware in Tokyo? Save this Asakusa walk.\nSenso-ji → Kappabashi → Tawaramachi Station. Visit the temple first, then browse for bowls. Check shop opening days before you go.",
+    "cta": "",
+    "body": "Where can I shop for kitchenware in Tokyo? Save this Asakusa walk.\nSenso-ji → Kappabashi → Tawaramachi Station. Visit the temple first, then browse for bowls. Check shop opening days before you go.\n\nPin one shop before leaving the hotel. Take a photo of the shelf or drawer you want to fill and save its measurements on your phone. What would you bring home?"
+  },
+  {
+    "id": "askDec28_3",
+    "tag": "coast",
+    "product": "ejddwr",
+    "short": "Hiroshima and Miyajima in one day? Start with your return train. Block out the museum visit and the ferry trip. What time is left to explore?",
+    "cta": "12 stops + maps · $3",
+    "body": "Hiroshima and Miyajima in one day? Start with your return train. Block out the museum visit and the ferry trip. What time is left to explore?\n\nCopy this into Notes.\nTrain home ___\nTime to reach the station ___\nFerry and local travel ___\nMuseum entry ___\nTime left to wander ___\nIf the gaps look tight, pick one priority or stay overnight."
+  },
+  {
+    "id": "askDec28_4",
+    "tag": "garden",
+    "product": "-",
+    "short": "Where can I stamp my travel journal in Kyoto? Try the customization corner at TRAVELER’S FACTORY in ShinPuhKan. Save Karasuma Oike Station, south exit. Leave a page blank for the stamp.",
+    "cta": "",
+    "body": "Where can I stamp my travel journal in Kyoto? Try the customization corner at TRAVELER’S FACTORY in ShinPuhKan. Save Karasuma Oike Station, south exit. Leave a page blank for the stamp.\n\nLook for the Kyoto paper refill made with green tea leaves. Check availability before making a special trip. What goes into your travel journal first, a ticket or a stamp?"
+  },
+  {
+    "id": "askDec28_5",
+    "tag": "rail",
     "product": "lrlur",
-    "short": "Seven nights in Japan can mean just two check-ins. Try four nights in Tokyo and three in Kyoto, with Nara as a day trip.",
-    "cta": "7, 10 or 14 days · $3",
-    "body": "Seven nights in Japan can mean just two check-ins. Try four nights in Tokyo and three in Kyoto, with Nara as a day trip."
+    "short": "10 nights in Japan, flying home from Tokyo? Try Tokyo 3 → Kyoto 4 → Tokyo 3. Use the last stretch for shopping so you carry less to Kyoto.",
+    "cta": "Editable routes · $3",
+    "body": "10 nights in Japan, flying home from Tokyo? Try Tokyo 3 → Kyoto 4 → Tokyo 3. Use the last stretch for shopping so you carry less to Kyoto.\n\nKeep day one close to your hotel. From Kyoto, choose a Nara morning or an Osaka evening. In your last Tokyo stay, leave one afternoon empty for a place you heard about along the way. Which day would you move?"
+  },
+  {
+    "id": "askDec28_6",
+    "tag": "rural",
+    "product": "-",
+    "short": "Planning a Tokyo day trip to Izu? Pin the exact place you want to see. For the Jogasaki Coast, compare routes to Jogasaki-Kaigan Station and check the walk to your chosen viewpoint.",
+    "cta": "",
+    "body": "Planning a Tokyo day trip to Izu? Pin the exact place you want to see. For the Jogasaki Coast, compare routes to Jogasaki-Kaigan Station and check the walk to your chosen viewpoint.\n\nCopy this day-trip check.\nPlace ___\nNearest useful station ___\nWalk to the actual sight ___\nTrain back ___\nBackup if I miss it ___\nWhich part of Izu is on your list?"
+  },
+  {
+    "id": "askDec28_7",
+    "tag": "street",
+    "product": "dggege",
+    "short": "Is a cheaper Tokyo hotel worth it? Take the nightly saving and subtract extra return fares for everyone. Then compare the extra time both ways.",
+    "cta": "Phone budget sheet · $3",
+    "body": "Is a cheaper Tokyo hotel worth it? Take the nightly saving and subtract extra return fares for everyone. Then compare the extra time both ways.\n\nIn Notes, make two columns. For each hotel add the room total for the stay, local journeys for your group and airport transfers. Check whether prices are per person or per room. Which one still looks better?"
   },
   {
     "id": "tripA4",
@@ -120,14 +168,6 @@
     "body": "For your first Osaka dinner, save a neighbourhood and a backup restaurant within walking distance. How long would you queue for your first pick?"
   },
   {
-    "id": "tripA15",
-    "tag": "coast",
-    "product": "lrlur",
-    "short": "Ten nights, three bases. Try Tokyo for four, Kyoto for four and Hiroshima for two if you fly home from western Japan. Map the return first.",
-    "cta": "Compare trip lengths · $3",
-    "body": "Ten nights, three bases. Try Tokyo for four, Kyoto for four and Hiroshima for two if you fly home from western Japan. Map the return first."
-  },
-  {
     "id": "tripA16",
     "tag": "temple",
     "product": "-",
@@ -184,28 +224,12 @@
     "body": "A train change in Japan looks easy on paper. Zoom in on the station names. Are you changing platforms or walking to another station?"
   },
   {
-    "id": "tripA23",
-    "tag": "street",
-    "product": "dggege",
-    "short": "That cheaper room outside central Tokyo? Add the extra return fares for everyone, every day. Then compare the two totals.",
-    "cta": "Trip budget worksheet · $3",
-    "body": "That cheaper room outside central Tokyo? Add the extra return fares for everyone, every day. Then compare the two totals."
-  },
-  {
     "id": "tripA24",
     "tag": "temple",
     "product": "-",
     "short": "Kyoto with a tired travel partner? Agree on a meeting spot before you split up. Save a photo of the exact entrance, not just the temple name.",
     "cta": "",
     "body": "Kyoto with a tired travel partner? Agree on a meeting spot before you split up. Save a photo of the exact entrance, not just the temple name."
-  },
-  {
-    "id": "tripA25",
-    "tag": "coast",
-    "product": "ejddwr",
-    "short": "Hiroshima and Miyajima on your list? Give the Peace Memorial Park its own time. Put the island on a separate morning if you can.",
-    "cta": "Build a 12-place shortlist · $3",
-    "body": "Hiroshima and Miyajima on your list? Give the Peace Memorial Park its own time. Put the island on a separate morning if you can."
   },
   {
     "id": "tripA26",
