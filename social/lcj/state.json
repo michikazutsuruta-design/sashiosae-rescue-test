@@ -593,7 +593,7 @@
       "url": "https://www.threads.com/@littlecompassjapan/post/Dhc1arGljz4"
     },
     "2026-12-28/threads": {
-      "status": "preparing",
+      "status": "ready",
       "story": "askDec28_1",
       "product": "japan-with-ease-free",
       "text": "What if Mt Fuji is hidden? Copy this before booking a day trip.\nClear skies → __\nCloudy → __\nLast time I can change plans → __\n\nFree 12-page sample\nhttps://littlecompassjapan.gumroad.com/l/japan-with-ease-free?utm_source=threads&utm_medium=social&utm_campaign=trip261228\n\nPhoto: Koda6029 — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=106297734\nhttps://creativecommons.org/licenses/by-sa/4.0/",
@@ -603,7 +603,8 @@
       "sha1": "d67ea38587958d7b4d65ffc3f85e9c1f56ee9ce3",
       "author": "Koda6029",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "license_name": "CC BY-SA 4.0"
+      "license_name": "CC BY-SA 4.0",
+      "container": "17890030785594615"
     }
   },
   "checked_at": "2026-12-28T13:54:04.599496+00:00",
