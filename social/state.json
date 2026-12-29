@@ -708,8 +708,10 @@
       "url": null
     },
     "2027-01-01/reel/instagram": {
-      "status": "attempting",
-      "dueAt": "2027-01-01T06:00:00+00:00"
+      "status": "scheduled",
+      "id": "6b335ea87ea0379e22236a60",
+      "dueAt": "2027-01-01T06:00:00.000Z",
+      "url": null
     }
   },
   "history": [
