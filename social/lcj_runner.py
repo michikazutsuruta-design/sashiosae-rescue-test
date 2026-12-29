@@ -4,7 +4,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode, urlparse
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
+from http.client import IncompleteRead, RemoteDisconnected
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'social/lcj'
@@ -33,8 +34,8 @@ COMMONS_LICENSES={
     'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/',
     'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/',
 }
-PHOTO_LOW=4
-PHOTO_TARGET=8
+PHOTO_LOW=10
+PHOTO_TARGET=16
 MAX_IMAGE=8*1024*1024
 
 class _MetadataText(HTMLParser):
@@ -56,11 +57,36 @@ def safe_https(url,hosts):
     except (TypeError,ValueError):
         return False
 
+# Retry only read-only requests. Never retry Meta create/publish mutations
+# or an uncertain previous mutation. Do not expose URLs, response bodies or tokens.
+_TRANSIENT_HTTP={408,425,429,500,502,503,504}
+def retry_read(action, *, attempts=3):
+    for attempt in range(attempts):
+        try:
+            return action()
+        except HTTPError as error:
+            if error.code not in _TRANSIENT_HTTP or attempt+1==attempts:
+                raise
+            delay=2**(attempt+1)
+            after=error.headers.get('Retry-After') if error.headers else None
+            if after and str(after).isdigit():
+                delay=max(delay,min(int(after),15))
+            kind='HTTP '+str(error.code)
+        except (URLError,TimeoutError,ConnectionError,IncompleteRead,RemoteDisconnected) as error:
+            if attempt+1==attempts:
+                raise
+            delay=2**(attempt+1)
+            kind=type(error).__name__
+        print(f'Read temporarily unavailable ({kind}); retry {attempt+2}/{attempts} in {delay}s')
+        time.sleep(delay)
+
 def commons_request(params):
     data={'action':'query','format':'json','formatversion':2,'maxlag':5,**params}
     request=Request(COMMONS_API+'?'+urlencode(data),headers={'User-Agent':COMMONS_UA})
-    with urlopen(request,timeout=15) as response:
-        result=json.load(response)
+    def read():
+        with urlopen(request,timeout=15) as response:
+            return json.load(response)
+    result=retry_read(read,attempts=2)
     if 'error' in result:
         raise RuntimeError('Commons API temporarily unavailable: '+str(result['error'].get('code','error')))
     return result
@@ -132,11 +158,13 @@ def photo_bytes(item):
     if not safe_https(url,{'upload.wikimedia.org','thumb.wikimedia.org'}):
         raise ValueError('Unexpected Commons image host')
     req=Request(url,headers={'User-Agent':COMMONS_UA})
-    with urlopen(req,timeout=20) as response:
-        if (not safe_https(response.geturl(),{'upload.wikimedia.org','thumb.wikimedia.org'})
-            or response.headers.get_content_type()!='image/jpeg'):
-            raise ValueError('Commons image is not a JPEG')
-        body=response.read(MAX_IMAGE+1)
+    def read():
+        with urlopen(req,timeout=20) as response:
+            if (not safe_https(response.geturl(),{'upload.wikimedia.org','thumb.wikimedia.org'})
+                or response.headers.get_content_type()!='image/jpeg'):
+                raise ValueError('Commons image is not a JPEG')
+            return response.read(MAX_IMAGE+1)
+    body=retry_read(read,attempts=2)
     if len(body)>MAX_IMAGE or len(body)<1024 or not body.startswith(b'\xff\xd8') or not body.endswith(b'\xff\xd9'):
         raise ValueError('Invalid JPEG file')
     return body
@@ -236,18 +264,30 @@ def persist(state):
     subprocess.run(['git','add','social/lcj'],cwd=ROOT,check=True)
     if subprocess.run(['git','diff','--cached','--quiet'],cwd=ROOT).returncode==1:
         subprocess.run(['git','commit','-m','Update Little Compass publishing journal'],cwd=ROOT,check=True)
-        subprocess.run(['git','pull','--rebase','origin','main'],cwd=ROOT,check=True)
-        subprocess.run(['git','push','origin','HEAD'],cwd=ROOT,check=True)
+        # Other publishing bots share main; a push can lose a race after rebase.
+        # A conflicted rebase still fails closed, never overwrites another journal.
+        for attempt in range(4):
+            subprocess.run(['git','pull','--rebase','origin','main'],cwd=ROOT,check=True,timeout=60)
+            pushed=subprocess.run(['git','push','origin','HEAD'],cwd=ROOT,timeout=60)
+            if pushed.returncode==0:
+                return
+            if attempt==3:
+                pushed.check_returncode()
+            time.sleep(2**(attempt+1))
 
-def api(host,path,token,values=None):
+def api(host,path,token,values=None,*,read_retry=True):
     request=Request(host+path,None if values is None else urlencode(values).encode(),
                     {'Authorization':'Bearer '+token})
+    readonly=values is None and read_retry
+    def read():
+        with urlopen(request,timeout=20 if readonly else 60) as response:
+            return json.load(response)
     try:
-        with urlopen(request,timeout=60) as response: return json.load(response)
+        return retry_read(read) if readonly else read()
     except HTTPError as error:
         # Never print response bodies, URLs or credentials. Mutations are not retried.
         raise RuntimeError('Meta API HTTP '+str(error.code)+'; inspect before any retry') from None
-    except OSError:
+    except (OSError,IncompleteRead,RemoteDisconnected):
         raise RuntimeError('Meta API outcome unknown; inspect before any retry') from None
 
 def graph(path,token,values=None): return api('https://graph.facebook.com/v27.0/',path,token,values)
@@ -266,7 +306,7 @@ def threads_token(state,now):
     if last and now-dt.datetime.fromisoformat(last)<dt.timedelta(days=7): return token
     # Meta requires token age >=24 hours before refresh. Bootstrap records are seeded.
     query='refresh_access_token?'+urlencode({'grant_type':'th_refresh_token','access_token':token})
-    refreshed=api('https://graph.threads.net/',query,token)
+    refreshed=api('https://graph.threads.net/',query,token,read_retry=False)
     candidate=refreshed['access_token']
     if threads('me?fields=id,username',candidate).get('username')!=USERNAME:
         raise RuntimeError('Refreshed token has wrong account')
@@ -363,10 +403,17 @@ def scenic(item):
 def publish_one(platform,token,owner,state,now,topics,pack):
     day=now.astimezone(JST).date(); key=day.isoformat()+'/'+platform
     entry=state.setdefault('journal',{}).get(key)
-    if entry and entry.get('status') in ('sent','observed_external'): return
+    if entry and entry.get('status')=='sent':
+        # A lost permalink lookup is safe to resume; never re-create the post.
+        if entry.get('id') and not entry.get('url'):
+            fetch=graph if platform=='instagram' else threads
+            entry['url']=fetch(entry['id']+'?fields=id,permalink',token).get('permalink')
+            persist(state)
+        return
+    if entry and entry.get('status')=='observed_external': return
     observed=today_posts(platform,token,owner,day)
     if observed:
-        state['journal'][key]={'status':'observed_external','ids':[p['id'] for p in observed],
+        state['journal'][key]={**(entry or {}),'status':'observed_external','ids':[p['id'] for p in observed],
             'urls':[p.get('permalink') for p in observed],'checked_at':now.isoformat()}
         persist(state);return
     if entry and entry.get('status') in ('preparing','publishing','unknown'):
@@ -388,9 +435,11 @@ def publish_one(platform,token,owner,state,now,topics,pack):
         if photo.get('provider')=='wikimedia-commons' and os.environ.get('GITHUB_ACTIONS')=='true':
             ref=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
         url=f'https://raw.githubusercontent.com/{REPO}/{ref}/social/lcj/media/'+photo['file']
-        with urlopen(url,timeout=60) as response:
-            if response.status!=200 or not response.headers.get('Content-Type','').startswith('video/' if video else 'image/'):
-                raise RuntimeError('Public media unavailable')
+        def check_public_media():
+            with urlopen(url,timeout=20) as response:
+                if response.status!=200 or not response.headers.get('Content-Type','').startswith('video/' if video else 'image/'):
+                    raise RuntimeError('Public media unavailable')
+        retry_read(check_public_media)
         text=caption_with_photo(topic,platform,day,photo)
         entry={'status':'preparing','story':topic['id'],'product':topic['product'],'text':text,'photo':photo['file'],'source':photo['source'],
                'started_at':now.isoformat()}
@@ -484,9 +533,16 @@ def main(operation):
     if operation=='monitor':
         print('Account checks passed; monitor only.');return
     config=load(BASE/'config.json',{})
-    if not config.get('enabled') or not due(now):
-        print('Publishing disabled or outside same-day 14:00-23:59 JST window.');return
+    if not config.get('enabled'):
+        print('Publishing disabled.');return
+    # Pre-stock before the daily publishing window, as well as during it.
+    # Preparation never creates posts outside the configured window.
     pack=replenish_photos(pack,state,now)
+    available=len(unused_photos(pack,state['journal']))
+    if available<PHOTO_LOW:
+        print(f'::warning::LCJ photo stock low ({available}); next scheduled run will replenish.')
+    if not due(now):
+        print('Outside same-day 14:00-23:59 JST window; photo preparation only.');return
     errors=[]
     for platform,token,owner in [('instagram',tokens[0],IG),('threads',tokens[1],tokens[2])]:
         try: publish_one(platform,token,owner,state,now,topics,pack)

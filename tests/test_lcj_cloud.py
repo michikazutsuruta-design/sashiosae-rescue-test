@@ -1,6 +1,7 @@
 import datetime as dt, importlib.util, json, tempfile, unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError, URLError
 HERE=Path(__file__).resolve()
 SOURCE=HERE.parents[1]/'social/lcj_runner.py'
 if not SOURCE.exists(): SOURCE=HERE.parent/'lcj_runner.py'
@@ -134,5 +135,76 @@ class StoryChecks(unittest.TestCase):
                 self.assertNotIn('gumroad.com',caption)
             else:
                 self.assertIn('/l/'+story['product']+'?utm_source=threads&utm_medium=social&utm_campaign=trip261225',caption)
+
+class ReadRecovery(unittest.TestCase):
+    def http(self,code,headers=None):
+        return HTTPError('https://example.invalid',code,'test',headers or {},None)
+
+    def test_503_read_recovers(self):
+        action=MagicMock(side_effect=[self.http(503),self.http(502),'ok'])
+        with patch.object(lcj.time,'sleep') as pause:
+            self.assertEqual(lcj.retry_read(action),'ok')
+        self.assertEqual(action.call_count,3)
+        self.assertEqual([c.args[0] for c in pause.call_args_list],[2,4])
+
+    def test_429_respects_retry_after(self):
+        action=MagicMock(side_effect=[self.http(429,{'Retry-After':'7'}),'ok'])
+        with patch.object(lcj.time,'sleep') as pause:
+            self.assertEqual(lcj.retry_read(action),'ok')
+        pause.assert_called_once_with(7)
+
+    def test_permanent_read_error_is_not_retried(self):
+        action=MagicMock(side_effect=self.http(401))
+        with patch.object(lcj.time,'sleep') as pause,self.assertRaises(HTTPError):
+            lcj.retry_read(action)
+        action.assert_called_once();pause.assert_not_called()
+
+    def test_transient_read_exhaustion_is_not_success(self):
+        action=MagicMock(side_effect=URLError('network'))
+        with patch.object(lcj.time,'sleep'),self.assertRaises(URLError):
+            lcj.retry_read(action)
+        self.assertEqual(action.call_count,3)
+
+    def test_meta_mutation_and_token_refresh_are_never_retried(self):
+        for values,read_retry in [({'creation_id':'container'},True),(None,False)]:
+            with patch.object(lcj,'urlopen',side_effect=self.http(503)) as open_url,patch.object(lcj.time,'sleep') as pause:
+                with self.assertRaisesRegex(RuntimeError,'Meta API HTTP 503'):
+                    lcj.api('https://example.invalid/','endpoint','token',values,read_retry=read_retry)
+                open_url.assert_called_once();pause.assert_not_called()
+
+    def test_missing_permalink_is_recovered_without_new_post(self):
+        now=dt.datetime(2026,12,29,5,tzinfo=dt.timezone.utc)
+        state={'journal':{'2026-12-29/instagram':{'status':'sent','id':'posted'}}}
+        with patch.object(lcj,'today_posts') as history,patch.object(lcj,'persist'),patch.object(lcj,'graph',return_value={'permalink':'https://example.invalid/post'}) as graph:
+            lcj.publish_one('instagram','token','owner',state,now,[],[])
+        history.assert_not_called()
+        graph.assert_called_once_with('posted?fields=id,permalink','token')
+
+    def test_preparation_before_window_never_publishes(self):
+        now=dt.datetime(2026,12,29,2,30,tzinfo=dt.timezone.utc)
+        topics=lcj.load(lcj.BASE/'trip-stories.json',[])
+        def load(path,default):
+            if path.name=='config.json': return {'enabled':True}
+            if path.name=='trip-stories.json': return topics
+            return {'journal':{}}
+        with patch.object(lcj.dt,'datetime',wraps=dt.datetime) as clock,patch.object(lcj,'load',side_effect=load),patch.object(lcj,'accounts',return_value=('ig','th','id')),patch.object(lcj,'capture_insights'),patch.object(lcj,'media',return_value=[]),patch.object(lcj,'replenish_photos',return_value=[]) as replenish,patch.object(lcj,'publish_one') as publish:
+            clock.now.return_value=now
+            lcj.main('publish')
+        replenish.assert_called_once();publish.assert_not_called()
+
+    def test_media_503_recovers_before_single_create(self):
+        now=dt.datetime(2026,12,29,5,tzinfo=dt.timezone.utc)
+        state={'journal':{}}
+        topic={'id':'id','tag':'garden','product':'-','short':'Hello','body':'Hello'}
+        photo={'file':'photo.jpg','source':'https://example.invalid/photo','tag':'garden'}
+        response=MagicMock()
+        response.__enter__.return_value.status=200
+        response.__enter__.return_value.headers={'Content-Type':'image/jpeg'}
+        with patch.object(lcj,'today_posts',return_value=[]),patch.object(lcj,'load',return_value={}),patch.object(lcj,'persist'),patch.object(lcj.time,'sleep'),patch.object(lcj,'urlopen',side_effect=[self.http(503),response]) as open_url,patch.object(lcj,'graph',side_effect=[{'id':'container'},{'status_code':'FINISHED'},{'id':'published'},{'permalink':'https://example.invalid/post'}]) as graph:
+            lcj.publish_one('instagram','token','owner',state,now,[topic],[photo])
+        self.assertEqual(open_url.call_count,2)
+        self.assertEqual(len([call for call in graph.call_args_list if call.args[0]=='owner/media']),1)
+        self.assertEqual(len([call for call in graph.call_args_list if call.args[0]=='owner/media_publish']),1)
+        self.assertEqual(state['journal']['2026-12-29/instagram']['status'],'sent')
 
 if __name__=='__main__':unittest.main()
