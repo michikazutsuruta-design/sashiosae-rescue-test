@@ -610,7 +610,7 @@
       "url": "https://www.threads.com/@littlecompassjapan/post/DhfqAUbFX5Y"
     },
     "2026-12-29/instagram": {
-      "status": "preparing",
+      "status": "ready",
       "story": "askDec28_1",
       "product": "japan-with-ease-free",
       "text": "What if Mt Fuji is hidden? Copy this before booking a day trip.\nClear skies → __\nCloudy → __\nLast time I can change plans → __\n\nWould you still make the trip without the view? Write down one thing you would enjoy either way. A lakeside walk or a long lunch might be enough. If the view is the whole point, check your booking terms before committing.\n\nFree 12-page sample · See the guide in our profile.\n#JapanTravel #FirstTripToJapan\n\nPhoto: Alpsdake — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=39404467\nhttps://creativecommons.org/licenses/by-sa/4.0/",
@@ -620,7 +620,8 @@
       "sha1": "e04a8a95eb774ece321d1fc7be960378279b5133",
       "author": "Alpsdake",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "license_name": "CC BY-SA 4.0"
+      "license_name": "CC BY-SA 4.0",
+      "container": "18129188452922482"
     }
   },
   "checked_at": "2026-12-29T13:17:58.940235+00:00",
