@@ -720,8 +720,10 @@
       "url": null
     },
     "2027-01-01/post/threads": {
-      "status": "attempting",
-      "dueAt": "2027-01-01T12:00:00+00:00"
+      "status": "scheduled",
+      "id": "6b335eb2f01cea63a0e0b127",
+      "dueAt": "2027-01-01T12:00:00.000Z",
+      "url": null
     }
   },
   "history": [
