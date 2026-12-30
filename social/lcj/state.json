@@ -692,6 +692,14 @@
     "Mount Aso": {
       "gcmcontinue": "file|41534f20564f4c43414e4f2050414e4f52414d4120283533303030333732363039292e4a5047|143680502",
       "continue": "gcmcontinue||"
+    },
+    "Lake Mashū": {
+      "gcmcontinue": "file|4c414b45204d415348c5aa2032303230303232322d332e4a5047|92260194",
+      "continue": "gcmcontinue||"
+    },
+    "Cape Kamui": {
+      "gcmcontinue": "file|43415045204b414d5549203230323630363236203130343333372e4a5047|195425231",
+      "continue": "gcmcontinue||"
     }
   },
   "traffic_reports": {
