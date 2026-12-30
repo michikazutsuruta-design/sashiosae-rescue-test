@@ -661,7 +661,7 @@
       "url": "https://www.instagram.com/p/DhkXCftmxUf/"
     },
     "2026-12-30/threads": {
-      "status": "publishing",
+      "status": "sent",
       "story": "askDec28_3",
       "product": "ejddwr",
       "text": "Hiroshima and Miyajima in one day? Start with your return train. Block out the museum visit and the ferry trip. What time is left to explore?\n\n12 stops + maps · $3\nhttps://littlecompassjapan.gumroad.com/l/ejddwr?utm_source=threads&utm_medium=social&utm_campaign=trip261230\n\nPhoto: ZKang123 — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=195425259\nhttps://creativecommons.org/licenses/by-sa/4.0/",
@@ -672,7 +672,9 @@
       "author": "ZKang123",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_name": "CC BY-SA 4.0",
-      "container": "17890387503594615"
+      "container": "17890387503594615",
+      "id": "18105375524102374",
+      "sent_at": "2026-12-30T09:44:34.222194+00:00"
     }
   },
   "checked_at": "2026-12-30T09:44:34.222194+00:00",
