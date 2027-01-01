@@ -750,8 +750,10 @@
       "url": null
     },
     "2027-01-04/reel/instagram": {
-      "status": "attempting",
-      "dueAt": "2027-01-04T06:00:00+00:00"
+      "status": "scheduled",
+      "id": "6b375032392b2fb2d38f0f5a",
+      "dueAt": "2027-01-04T06:00:00.000Z",
+      "url": null
     }
   },
   "history": [
