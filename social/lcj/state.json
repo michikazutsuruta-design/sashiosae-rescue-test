@@ -729,7 +729,7 @@
       "url": "https://www.instagram.com/p/Dhpi3LaCVj0/"
     },
     "2027-01-01/threads": {
-      "status": "preparing",
+      "status": "ready",
       "story": "askDec28_5",
       "product": "lrlur",
       "text": "10 nights in Japan, flying home from Tokyo? Try Tokyo 3 → Kyoto 4 → Tokyo 3. Use the last stretch for shopping so you carry less to Kyoto.\n\nEditable routes · $3\nhttps://littlecompassjapan.gumroad.com/l/lrlur?utm_source=threads&utm_medium=social&utm_campaign=trip270101\n\nPhoto: Comyu — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=95608433\nhttps://creativecommons.org/licenses/by-sa/4.0/",
@@ -739,7 +739,8 @@
       "sha1": "e2a310d760c151f481162551f2a2cd045dc889ed",
       "author": "Comyu",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "license_name": "CC BY-SA 4.0"
+      "license_name": "CC BY-SA 4.0",
+      "container": "17890906203594615"
     }
   },
   "checked_at": "2027-01-01T10:04:01.309040+00:00",
