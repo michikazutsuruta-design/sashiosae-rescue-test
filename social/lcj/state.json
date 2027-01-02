@@ -763,7 +763,7 @@
       "url": "https://www.instagram.com/p/DhsDyX5GsdZ/"
     },
     "2027-01-02/threads": {
-      "status": "publishing",
+      "status": "sent",
       "story": "askDec28_6",
       "product": "-",
       "text": "Planning a Tokyo day trip to Izu? Pin the exact place you want to see. For the Jogasaki Coast, compare routes to Jogasaki-Kaigan Station and check the walk to your chosen viewpoint.\n\nPhoto: 663highland — CC BY-SA 4.0 (resized)\nhttps://commons.wikimedia.org/?curid=59334810\nhttps://creativecommons.org/licenses/by-sa/4.0/",
@@ -774,7 +774,9 @@
       "author": "663highland",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_name": "CC BY-SA 4.0",
-      "container": "17891118864594615"
+      "container": "17891118864594615",
+      "id": "18122381438598387",
+      "sent_at": "2027-01-02T09:30:16.889902+00:00"
     }
   },
   "checked_at": "2027-01-02T09:30:16.889902+00:00",
